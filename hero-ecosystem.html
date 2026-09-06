@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Saarathi AI ecosystem</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.184.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+/* ============================================================================
+   SAARATHI AI — hero ecosystem
+   A central core, four technology worlds, orbital rings, flowing data streams
+   and a drifting particle field. Real-time Three.js with no postprocessing:
+   the glow is emissive materials + additive sprites, which costs a fraction of
+   a bloom pass and — unlike a lazily imported pass — is fully in place on the
+   very first rendered frame, so the look never shifts after load.
+
+   Everything tunable lives in CONFIG. It is also published as
+   window.SAARATHI_HERO so values can be tried live from the console.
+   ========================================================================== */
+
+const CONFIG = {
+  // ---- motion speeds (all multiply a shared clock; 1 = as designed) -------
+  speed: {
+    global: 1.0,        // master multiplier for every animation
+    core: 0.16,         // central core rotation
+    rings: 1.0,         // orbital ring family
+    worlds: 1.0,        // the four technology worlds
+    streams: 1.0,       // particles flowing along the data paths
+    camera: 1.0         // cinematic camera drift
+  },
+
+  // ---- scene scale --------------------------------------------------------
+  scale: {
+    scene: 1.0,         // scales the whole ecosystem
+    worldRadius: 4.9,   // how far the four worlds sit from the core
+    // The camera distance is computed to FIT these half-extents at any aspect
+    // ratio, so the four worlds never fall off the edge of the panel.
+    fitRadius: 7.0,     // half-width to keep in frame
+    fitHeight: 4.0,     // half-height to keep in frame
+    cameraPadding: 1.02,// >1 pulls the camera back for breathing room
+    // Beyond this viewport width the scene stops growing, so it can never
+    // outrun the 1320px text column (see the note in resize()).
+    designWidth: 2200,
+    // The hero headline sits at the TOP left, so the view is shifted left and
+    // up, which seats the ecosystem down and to the right, clear of the text.
+    offsetX: -1.55,
+    offsetY: 0.35
+  },
+
+  // ---- the cinematic camera path -----------------------------------------
+  // Every term is periodic on loopSeconds, so the move repeats seamlessly
+  // instead of drifting or snapping back.
+  camera: {
+    loopSeconds: 46,
+    driftX: 1.5,        // horizontal travel
+    driftY: 0.62,       // vertical travel
+    dolly: 1.7,         // forward / backward travel
+    swing: 0.30         // how far the look-at point leads the move
+  },
+
+  // ---- colours ------------------------------------------------------------
+  color: {
+    gold: 0xd6a052,
+    goldBright: 0xffd79a,
+    blue: 0x4c8dff,
+    blueBright: 0x9dc4ff,
+    ivory: 0xf3f2f2,
+    metal: 0x6d6552,
+    podium: 0x14161d,
+    fog: 0x0b0d12
+  },
+
+  // ---- particle budgets (desktop values; mobile scales them down) ---------
+  counts: {
+    ambientFar: 520,    // distant haze, barely moves
+    ambientMid: 420,    // around the ecosystem
+    ambientNear: 40,    // foreground, large and soft, strong parallax
+    streamParticles: 34,// per data stream, 4 streams
+    floatingCubes: 42,  // instanced drifting cubes
+    coreNodes: 26
+  },
+
+  // ---- interaction --------------------------------------------------------
+  parallax: {
+    amount: 1.15,       // how far the camera leans toward the pointer
+    ease: 0.045,        // lower = smoother, slower return
+    scrollDrift: 1.6    // camera lift as the page scrolls
+  },
+
+  quality: {
+    maxPixelRatio: 1.75
+  }
+};
+window.SAARATHI_HERO = CONFIG;
+
+/* ---------- device tier ---------------------------------------------------
+   Phones and tablets get the same world with fewer things in it, rather than
+   a different design or no design at all. */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* This runs inside an iframe that is only part of the hero, so innerWidth is
+   the panel width, not the device width. Ask the parent page instead, or the
+   scene would classify a 1440px desktop as a tablet and drop its own quality. */
+function deviceWidth() {
+  try {
+    if (window.parent && window.parent !== window && window.parent.innerWidth) {
+      return window.parent.innerWidth;
+    }
+  } catch (e) { /* cross-origin parent: fall back to our own width */ }
+  return innerWidth;
+}
+const DW = deviceWidth();
+const isPhone = DW < 700;
+const isTablet = DW >= 700 && DW < 1024;
+const tier = isPhone ? 0.34 : isTablet ? 0.62 : 1;
+
+const N = {
+  far: Math.round(CONFIG.counts.ambientFar * tier),
+  mid: Math.round(CONFIG.counts.ambientMid * tier),
+  near: Math.max(16, Math.round(CONFIG.counts.ambientNear * tier)),
+  stream: Math.max(10, Math.round(CONFIG.counts.streamParticles * tier)),
+  cubes: Math.max(8, Math.round(CONFIG.counts.floatingCubes * tier)),
+  nodes: Math.max(8, Math.round(CONFIG.counts.coreNodes * tier))
+};
+
+/* ---------- renderer, scene, camera --------------------------------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: !isPhone, alpha: true, powerPreference: 'high-performance' });
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio, CONFIG.quality.maxPixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(CONFIG.color.fog, 0.014);
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 160);
+// The view is offset so the ecosystem seats up and right of the hero text.
+// z is recomputed in resize().
+const camBase = new THREE.Vector3(CONFIG.scale.offsetX, 1.7 + CONFIG.scale.offsetY, 20);
+const camOff = new THREE.Vector3();  // this frame's travel away from camBase
+const lookNow = new THREE.Vector3(); // look-at point, which leads the travel
+camera.position.copy(camBase);
+
+const root = new THREE.Group();
+root.scale.setScalar(CONFIG.scale.scene);
+scene.add(root);
+
+/* ---------- shared textures ----------------------------------------------- */
+function radialTexture(inner, mid) {
+  const s = 128, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  grd.addColorStop(0.00, inner);
+  grd.addColorStop(0.22, mid);
+  grd.addColorStop(1.00, 'rgba(0,0,0,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, s, s);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const glowGold = radialTexture('rgba(255,236,198,1)', 'rgba(214,160,82,0.55)');
+const glowBlue = radialTexture('rgba(226,238,255,1)', 'rgba(76,141,255,0.55)');
+
+function labelTexture(title, sub) {
+  const w = 512, h = 150, c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.textAlign = 'center';
+  g.fillStyle = '#f3f2f2';
+  g.font = '500 52px Georgia, "Times New Roman", serif';
+  g.fillText(title, w / 2, 62);
+  g.fillStyle = 'rgba(214,160,82,0.92)';
+  g.font = '500 22px "IBM Plex Mono", ui-monospace, monospace';
+  g.fillText(sub, w / 2, 104);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function makeLabel(title, sub, scale = 1) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: labelTexture(title, sub), transparent: true, depthWrite: false, opacity: 0.92
+  }));
+  sp.scale.set(3.05 * scale, 0.9 * scale, 1);
+  return sp;
+}
+function halo(tex, size, opacity) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: tex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity
+  }));
+  sp.scale.setScalar(size);
+  return sp;
+}
+
+/* ---------- materials ------------------------------------------------------ */
+const M = {
+  gold: new THREE.MeshStandardMaterial({ color: CONFIG.color.gold, metalness: 0.9, roughness: 0.26,
+    emissive: CONFIG.color.gold, emissiveIntensity: 0.28 }),
+  goldHot: new THREE.MeshStandardMaterial({ color: CONFIG.color.goldBright, metalness: 0.4, roughness: 0.2,
+    emissive: CONFIG.color.gold, emissiveIntensity: 1.35 }),
+  blue: new THREE.MeshStandardMaterial({ color: CONFIG.color.blue, metalness: 0.55, roughness: 0.3,
+    emissive: CONFIG.color.blue, emissiveIntensity: 0.75 }),
+  metal: new THREE.MeshStandardMaterial({ color: CONFIG.color.metal, metalness: 0.85, roughness: 0.42 }),
+  podium: new THREE.MeshStandardMaterial({ color: CONFIG.color.podium, metalness: 0.6, roughness: 0.55 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0xbcd4ff, metalness: 0.1, roughness: 0.08,
+    transparent: true, opacity: 0.07, side: THREE.DoubleSide }),
+  panel: new THREE.MeshStandardMaterial({ color: 0x8fb6ff, metalness: 0.2, roughness: 0.25,
+    emissive: 0x2f6bd4, emissiveIntensity: 0.5, transparent: true, opacity: 0.42, side: THREE.DoubleSide })
+};
+
+/* ============================ PHASE 2 — THE CORE ========================== */
+const core = new THREE.Group();
+core.position.set(0, 0.55, 0);
+root.add(core);
+
+const coreInner = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 24), M.goldHot);
+core.add(coreInner);
+
+const coreWire = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(0.86, 2),
+  new THREE.MeshBasicMaterial({ color: CONFIG.color.goldBright, wireframe: true, transparent: true, opacity: 0.22 })
+);
+core.add(coreWire);
+
+const coreShell = new THREE.Mesh(new THREE.SphereGeometry(1.32, 48, 32), M.glass);
+core.add(coreShell);
+
+core.add(halo(glowGold, 4.9, 0.44));
+
+// small glowing nodes riding the shell
+const nodeGeo = new THREE.SphereGeometry(0.045, 8, 6);
+const nodes = [];
+for (let i = 0; i < N.nodes; i++) {
+  const m = new THREE.Mesh(nodeGeo, i % 3 === 0 ? M.blue : M.goldHot);
+  const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+  m.userData = { a, b, r: 1.34 + Math.random() * 0.18, s: 0.25 + Math.random() * 0.5 };
+  core.add(m);
+  nodes.push(m);
+}
+
+/* ---- orbital rings: different radii, tilts, directions and easing -------- */
+const rings = [];
+const ringSpecs = [
+  { r: 1.95, tube: 0.016, tilt: [1.42, 0.2, 0], spd: 0.30, mat: M.gold },
+  { r: 2.45, tube: 0.011, tilt: [0.75, -0.5, 0.6], spd: -0.22, mat: M.metal },
+  { r: 2.95, tube: 0.014, tilt: [1.15, 0.9, -0.3], spd: 0.16, mat: M.gold },
+  { r: 3.5, tube: 0.008, tilt: [1.52, -0.15, 0.25], spd: -0.11, mat: M.metal }
+];
+ringSpecs.forEach((s, i) => {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(s.r, s.tube, 8, isPhone ? 96 : 180), s.mat);
+  m.rotation.set(s.tilt[0], s.tilt[1], s.tilt[2]);
+  m.userData = { spd: s.spd, phase: i * 1.7 };
+  core.add(m);
+  rings.push(m);
+});
+
+const coreLabel = makeLabel('SAARATHI AI', 'CORE', 1.05);
+coreLabel.position.set(0, -1.95, 0.4);
+core.add(coreLabel);
+
+/* ==================== PHASE 3 — THE FOUR WORLDS =========================== */
+function podium(radius = 1.5) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.04, 0.26, 40), M.podium);
+  g.add(base);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.022, 8, 72), M.goldHot);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.14;
+  g.add(rim);
+  g.add(halo(glowGold, radius * 3.1, 0.16));
+  return g;
+}
+
+// DATA — server stacks, floating cubes, a chart panel
+function worldData() {
+  const g = new THREE.Group();
+  g.add(podium());
+  for (let i = 0; i < 3; i++) {
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 24), M.blue);
+    d.position.set(-0.35, 0.28 + i * 0.17, 0.1);
+    g.add(d);
+  }
+  const rack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.7, 0.34), M.metal);
+  rack.position.set(0.42, 0.5, -0.1);
+  g.add(rack);
+  const chart = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.66), M.panel);
+  chart.position.set(0.15, 1.15, 0.2);
+  chart.rotation.y = -0.28;
+  g.add(chart);
+  for (let i = 0; i < 5; i++) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1 + Math.random() * 0.32, 0.02), M.goldHot);
+    bar.position.set(-0.34 + i * 0.17, 1.0 + bar.geometry.parameters.height / 2, 0.23);
+    bar.rotation.y = -0.28;
+    g.add(bar);
+  }
+  g.add(makeLabel('DATA', 'UNLOCK INSIGHTS'));
+  g.children[g.children.length - 1].position.set(0, -0.72, 0.35);
+  return g;
+}
+
+// AI AGENTS — a neural cluster with orbiting satellites
+function worldAgents() {
+  const g = new THREE.Group();
+  g.add(podium());
+  const brain = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1),
+    new THREE.MeshBasicMaterial({ color: CONFIG.color.blueBright, wireframe: true, transparent: true, opacity: 0.55 }));
+  brain.position.y = 0.95;
+  g.add(brain);
+  g.userData.brain = brain;
+  const inner = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 16), M.blue);
+  inner.position.y = 0.95;
+  g.add(inner);
+  const sats = [];
+  for (let i = 0; i < 6; i++) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), i % 2 ? M.goldHot : M.blue);
+    s.userData = { a: (i / 6) * Math.PI * 2, r: 0.82, y: 0.95, spd: 0.5 + i * 0.08 };
+    g.add(s);
+    sats.push(s);
+  }
+  g.userData.sats = sats;
+  const halo2 = halo(glowBlue, 2.6, 0.34);
+  halo2.position.y = 0.95;
+  g.add(halo2);
+  const lbl = makeLabel('AI AGENTS', 'WORK SMARTER');
+  lbl.position.set(0, -0.72, 0.35);
+  g.add(lbl);
+  return g;
+}
+
+// APPLICATIONS — floating holographic glass panels
+function worldApps() {
+  const g = new THREE.Group();
+  g.add(podium());
+  const panels = [];
+  const specs = [[-0.5, 0.95, 0.25, 0.78, 1.0], [0.35, 1.15, -0.1, 0.62, 0.82], [0.55, 0.72, 0.35, 0.5, 0.66]];
+  specs.forEach((s, i) => {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(s[3], s[4]), M.panel);
+    p.position.set(s[0], s[1], s[2]);
+    p.rotation.set(0, -0.3 + i * 0.26, 0.03);
+    p.userData = { baseY: s[1], phase: i * 1.3 };
+    g.add(p);
+    panels.push(p);
+    for (let k = 0; k < 3; k++) {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(s[3] * 0.62, 0.026, 0.01), M.goldHot);
+      line.position.set(s[0], s[1] + 0.22 - k * 0.16, s[2] + 0.02);
+      line.rotation.copy(p.rotation);
+      line.userData = { baseY: line.position.y, phase: i * 1.3 };
+      g.add(line);
+      panels.push(line);
+    }
+  });
+  g.userData.panels = panels;
+  const lbl = makeLabel('APPLICATIONS', 'BUILD WITHOUT LIMITS');
+  lbl.position.set(0, -0.72, 0.35);
+  g.add(lbl);
+  return g;
+}
+
+// CLOUD — a cloud mass over server racks
+function worldCloud() {
+  const g = new THREE.Group();
+  g.add(podium());
+  const cloud = new THREE.Group();
+  [[0, 0, 0, 0.42], [0.36, -0.06, 0.05, 0.3], [-0.36, -0.05, -0.05, 0.32], [0.14, 0.2, -0.08, 0.27]]
+    .forEach(c => {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(c[3], 18, 14), M.glass);
+      s.position.set(c[0], c[1], c[2]);
+      cloud.add(s);
+    });
+  cloud.position.y = 1.24;
+  g.add(cloud);
+  g.userData.cloud = cloud;
+  const h = halo(glowBlue, 2.5, 0.3);
+  h.position.y = 1.24;
+  g.add(h);
+  for (let i = 0; i < 3; i++) {
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.6, 0.3), M.metal);
+    r.position.set(-0.42 + i * 0.42, 0.44, 0);
+    g.add(r);
+    const led = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.02), M.blue);
+    led.position.set(-0.42 + i * 0.42, 0.62, 0.16);
+    g.add(led);
+  }
+  const lbl = makeLabel('CLOUD', 'SCALE EVERYWHERE');
+  lbl.position.set(0, -0.72, 0.35);
+  g.add(lbl);
+  return g;
+}
+
+/* The hero only clears the right portion of the page, so the four worlds sit
+   in a tighter diamond biased right, rather than at four wide corners. That
+   keeps every label out of the text scrim. */
+const R = CONFIG.scale.worldRadius;
+const worlds = [
+  { g: worldData(),   pos: new THREE.Vector3(-R * 0.62, 1.80, -R * 0.40), drift: 0.42, spin: 0.10 },
+  { g: worldAgents(), pos: new THREE.Vector3(R * 0.88, 1.60, -R * 0.34),  drift: 0.31, spin: -0.07 },
+  { g: worldApps(),   pos: new THREE.Vector3(-R * 0.70, -1.95, R * 0.34), drift: 0.53, spin: 0.13 },
+  { g: worldCloud(),  pos: new THREE.Vector3(R * 0.86, -1.70, R * 0.40),  drift: 0.37, spin: -0.11 }
+];
+
+worlds.forEach((w, i) => {
+  w.g.position.copy(w.pos);
+  w.baseY = w.pos.y;
+  w.phase = i * 1.9;
+  root.add(w.g);
+});
+
+/* ============ PHASE 4/5 — DATA STREAMS AND FLOWING PARTICLES ============== */
+const streams = [];
+worlds.forEach((w, i) => {
+  const from = w.pos.clone();
+  const to = core.position.clone();
+  const mid = from.clone().lerp(to, 0.5);
+  mid.y += 1.15 * (i % 2 ? 1 : -0.5);
+  mid.z += 0.9 * (i < 2 ? 1 : -1);
+  const curve = new THREE.CatmullRomCurve3([from, mid, to]);
+
+  const tube = new THREE.Mesh(
+    new THREE.TubeGeometry(curve, isPhone ? 24 : 54, 0.012, 6, false),
+    new THREE.MeshBasicMaterial({
+      color: i % 2 ? CONFIG.color.blue : CONFIG.color.gold,
+      transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+    })
+  );
+  root.add(tube);
+
+  const positions = new Float32Array(N.stream * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+    size: isPhone ? 0.12 : 0.17, map: i % 2 ? glowBlue : glowGold,
+    color: i % 2 ? CONFIG.color.blueBright : CONFIG.color.goldBright,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    sizeAttenuation: true, opacity: 0.95
+  }));
+  root.add(pts);
+
+  streams.push({
+    curve, geo, positions,
+    offsets: Array.from({ length: N.stream }, () => Math.random()),
+    speed: 0.10 + Math.random() * 0.07
+  });
+});
+
+/* ---------- depth layers ---------------------------------------------------
+   Three separate clouds rather than one, so each can be parallaxed at its own
+   rate as the camera travels. That difference in rate is what reads as depth.
+   The near layer uses very large, very faint sprites, which stands in for a
+   depth-of-field blur at a fraction of the cost of a real bokeh pass. */
+function moteLayer(count, rMin, rMax, flatten, size, color, opacity) {
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const r = rMin + Math.random() * (rMax - rMin);
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * flatten;
+    pos[i * 3 + 2] = r * Math.cos(ph);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({
+    size, map: glowGold, color,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    sizeAttenuation: true, opacity
+  }));
+  scene.add(p);
+  return p;
+}
+const layerFar = moteLayer(N.far, 17, 36, 0.42, 0.08, CONFIG.color.gold, 0.26);
+const layerMid = moteLayer(N.mid, 5, 13, 0.55, 0.055, CONFIG.color.gold, 0.52);
+const layerNear = moteLayer(N.near, 3, 8, 0.95, 0.50, CONFIG.color.goldBright, 0.13);
+layerNear.position.z = 7; // in front of the ecosystem, soft and out of focus
+
+/* ---------- instanced floating cubes -------------------------------------- */
+const cubeGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+const cubes = new THREE.InstancedMesh(cubeGeo, M.gold, N.cubes);
+cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+const cubeData = [];
+for (let i = 0; i < N.cubes; i++) {
+  cubeData.push({
+    p: new THREE.Vector3((Math.random() - 0.5) * 17, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 10),
+    rot: new THREE.Euler(Math.random() * 6, Math.random() * 6, 0),
+    spd: 0.1 + Math.random() * 0.3,
+    amp: 0.3 + Math.random() * 0.7,
+    phase: Math.random() * 6.28,
+    s: 0.5 + Math.random() * 1.1
+  });
+}
+root.add(cubes);
+const dummy = new THREE.Object3D();
+
+/* ---------- lighting ------------------------------------------------------- */
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0b0d12, 0.5));
+const keyLight = new THREE.DirectionalLight(0xfff0d4, 2.4); keyLight.position.set(5, 6, 5); scene.add(keyLight);
+const fillBlue = new THREE.DirectionalLight(0x4c8dff, 1.35); fillBlue.position.set(-6, -1, 3); scene.add(fillBlue);
+const rimGold = new THREE.PointLight(0xd6a052, 26, 22); rimGold.position.set(-2, 3, -6); scene.add(rimGold);
+const coreLight = new THREE.PointLight(0xffd79a, 18, 12); coreLight.position.copy(core.position); scene.add(coreLight);
+
+/* ---------- resize --------------------------------------------------------- */
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  // Fit the ecosystem to the panel at whatever aspect ratio it ends up with:
+  // solve the distance needed for the height, and for the width, take the larger.
+  const half = Math.tan((camera.fov * Math.PI / 180) / 2);
+  const F = CONFIG.scale;
+  const zForHeight = F.fitHeight / half;
+  const zForWidth = F.fitRadius / (half * camera.aspect);
+
+  /* The page's text is capped at a 1320px column, but this panel is the whole
+     viewport. On a very wide CSS viewport — an ultrawide monitor, or a browser
+     zoomed well out, which multiplies the reported width — the text would stay
+     small while the ecosystem grew without limit, and the hero would look
+     broken. Past the design width, pull the camera back in proportion so the
+     scene shrinks with the text instead of swamping it. Normal displays are
+     under the threshold and are completely unaffected. */
+  const overscale = Math.max(1, w / F.designWidth);
+
+  camBase.z = Math.max(zForHeight, zForWidth) * F.cameraPadding * overscale / CONFIG.scale.scene;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+/* ---------- PHASE 7 — pointer + scroll, forwarded by hero-motion.js -------- */
+let targetX = 0, targetY = 0, curX = 0, curY = 0, scrollN = 0;
+addEventListener('message', ev => {
+  const d = ev.data;
+  if (!d || d.type !== 'saarathi-hero') return;
+  if (typeof d.x === 'number') { targetX = d.x; targetY = d.y; }
+  if (typeof d.scroll === 'number') scrollN = d.scroll;
+});
+
+/* ---------- PHASE 6 — cinematic camera + the animation loop --------------- */
+const clock = new THREE.Clock();
+let t = 0;
+const S = CONFIG.speed;
+const lookAt = new THREE.Vector3(CONFIG.scale.offsetX, 0.35 + CONFIG.scale.offsetY, 0);
+
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  t += dt * S.global;
+
+  // core
+  core.rotation.y += dt * S.core * S.global;
+  coreWire.rotation.x -= dt * 0.09 * S.global;
+  coreWire.rotation.z += dt * 0.06 * S.global;
+  const pulse = 1 + Math.sin(t * 1.7) * 0.045;
+  coreInner.scale.setScalar(pulse);
+  coreLight.intensity = 16 + Math.sin(t * 1.7) * 5;
+
+  // rings — eased rather than mechanical
+  for (const r of rings) {
+    const ease = 1 + Math.sin(t * 0.42 + r.userData.phase) * 0.32;
+    r.rotation.z += dt * r.userData.spd * ease * S.rings * S.global;
+  }
+
+  // core nodes riding the shell
+  for (const nd of nodes) {
+    const u = nd.userData;
+    u.a += dt * u.s * 0.28 * S.global;
+    nd.position.set(
+      u.r * Math.sin(u.b) * Math.cos(u.a),
+      u.r * Math.cos(u.b),
+      u.r * Math.sin(u.b) * Math.sin(u.a)
+    );
+  }
+
+  // the four worlds — each on its own rhythm
+  for (const w of worlds) {
+    w.g.position.y = w.baseY + Math.sin(t * w.drift + w.phase) * 0.34;
+    w.g.rotation.y += dt * w.spin * S.worlds * S.global;
+    const d = w.g.userData;
+    if (d.brain) { d.brain.rotation.y += dt * 0.35 * S.global; d.brain.rotation.x += dt * 0.14 * S.global; }
+    if (d.sats) for (const s of d.sats) {
+      s.userData.a += dt * s.userData.spd * 0.6 * S.global;
+      s.position.set(Math.cos(s.userData.a) * s.userData.r, s.userData.y + Math.sin(s.userData.a * 2) * 0.12, Math.sin(s.userData.a) * s.userData.r);
+    }
+    if (d.cloud) d.cloud.rotation.y += dt * 0.1 * S.global;
+    if (d.panels) for (let i = 0; i < d.panels.length; i++) {
+      const p = d.panels[i];
+      p.position.y = p.userData.baseY + Math.sin(t * 0.8 + p.userData.phase) * 0.07;
+    }
+  }
+
+  // data streams
+  for (const st of streams) {
+    for (let i = 0; i < st.offsets.length; i++) {
+      st.offsets[i] += dt * st.speed * S.streams * S.global;
+      if (st.offsets[i] > 1) st.offsets[i] -= 1;
+      const p = st.curve.getPointAt(st.offsets[i]);
+      st.positions[i * 3] = p.x;
+      st.positions[i * 3 + 1] = p.y;
+      st.positions[i * 3 + 2] = p.z;
+    }
+    st.geo.attributes.position.needsUpdate = true;
+  }
+
+  // depth layers, each turning at its own rate
+  layerFar.rotation.y = -t * 0.012;
+  layerMid.rotation.y = -t * 0.038;
+  layerMid.rotation.x = Math.sin(t * 0.2) * 0.05;
+  layerNear.rotation.y = -t * 0.058;
+
+  for (let i = 0; i < N.cubes; i++) {
+    const c = cubeData[i];
+    dummy.position.set(c.p.x, c.p.y + Math.sin(t * c.spd + c.phase) * c.amp, c.p.z);
+    dummy.rotation.set(c.rot.x + t * c.spd * 0.4, c.rot.y + t * c.spd * 0.3, 0);
+    dummy.scale.setScalar(c.s);
+    dummy.updateMatrix();
+    cubes.setMatrixAt(i, dummy.matrix);
+  }
+  cubes.instanceMatrix.needsUpdate = true;
+
+  /* ---- cinematic camera ---------------------------------------------------
+     Every term below is periodic on loopSeconds, so the whole move closes on
+     itself: it travels left, dollies in, arcs toward the core, swings right,
+     pulls back and arrives exactly where it started, with no seam. */
+  const C = CONFIG.camera;
+  const p = (t * S.camera) * (Math.PI * 2) / C.loopSeconds;
+  const driftX = Math.sin(p) * C.driftX + Math.sin(p * 2 + 0.9) * C.driftX * 0.28;
+  const driftY = Math.sin(p + 1.7) * C.driftY + Math.sin(p * 3 + 0.4) * C.driftY * 0.22;
+  const dolly = Math.cos(p) * C.dolly + Math.cos(p * 2 + 2.1) * C.dolly * 0.24;
+
+  curX += (targetX - curX) * CONFIG.parallax.ease;
+  curY += (targetY - curY) * CONFIG.parallax.ease;
+
+  camOff.set(
+    driftX + curX * CONFIG.parallax.amount,
+    driftY - curY * CONFIG.parallax.amount * 0.6 - scrollN * CONFIG.parallax.scrollDrift,
+    dolly
+  );
+  camera.position.set(camBase.x + camOff.x, camBase.y + camOff.y, camBase.z + camOff.z);
+
+  // the look-at point leads the travel, so the camera arcs rather than slides
+  lookNow.set(lookAt.x + driftX * C.swing, lookAt.y + driftY * C.swing * 0.6, lookAt.z);
+  camera.lookAt(lookNow);
+
+  // layer parallax: the nearer the layer, the harder it counters the camera
+  layerNear.position.x = -camOff.x * 0.52;
+  layerNear.position.y = -camOff.y * 0.52;
+  layerMid.position.x = -camOff.x * 0.16;
+  layerFar.position.x = camOff.x * 0.09;
+
+  root.rotation.y = curX * 0.045 + Math.sin(p) * 0.014;
+  root.rotation.x = curY * 0.026;
+
+  /* One render path, always. Exposure, tone mapping, lights, emissives and
+     the additive glow sprites are all final before the first tick, so frame 1
+     already looks exactly like every frame after it — nothing is swapped in
+     or torn out later. */
+  renderer.render(scene, camera);
+}
+
+resize();
+
+if (reduced) {
+  tick();
+} else {
+  let running = true;
+  // Declared, not a named function expression: the visibility handler below
+  // has to be able to restart it, and an expression's name is only in scope
+  // inside itself.
+  function loop() {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    tick();
+  }
+  document.addEventListener('visibilitychange', () => {
+    const wasRunning = running;
+    running = !document.hidden;
+    if (running && !wasRunning) {
+      clock.getDelta(); // drop the elapsed hidden time so nothing jumps
+      loop();
+    }
+  });
+  loop();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="saarathi-i18n.css">
+<link rel="stylesheet" href="saarathi-scenes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/classical-8358e1ae-6480-4784-9a0c-73759bdbfb8c/styles.css">
+<script src="ds/classical-8358e1ae-6480-4784-9a0c-73759bdbfb8c/_ds_bundle.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; text-wrap: pretty; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+  a { color: var(--color-accent-700); text-decoration: none; }
+  a:hover { color: var(--color-accent-600); }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 26%, transparent); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</helmet>
+
+<header style="background: #171614; color: #f3f2f2;">
+  <nav style="border-bottom: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 17px clamp(20px,5vw,72px); display: flex; align-items: center; gap: clamp(14px,2vw,30px); white-space: nowrap;">
+      <a href="index.html" style="font-family: var(--font-heading); font-size: 23px; color: #f3f2f2; margin-right: auto;">Saarathi<span style="color: var(--color-accent);">&nbsp;AI</span></a>
+      <span style="display: flex; gap: 2px; font-size: 14.5px; align-items: center; white-space: nowrap;">
+        <a href="index.html#platform" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">Platform</a>
+        <a href="services.html" style="color: #f3f2f2; padding: 8px 12px; border-bottom: 1px solid var(--color-accent);">Services</a>
+        <a href="case-studies.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">Case studies</a>
+        <a href="about.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">About</a>
+        <a href="index.html#estimate" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">Estimate</a>
+      </span>
+      <a href="contact.html" style="border: 1px solid var(--color-accent); color: var(--color-accent-400); border-radius: 4px; padding: 9px 18px; font-size: 14px; transition: background 200ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 16%, transparent);">Get in touch</a>
+    </div>
+  </nav>
+
+  <div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px,7vw,96px) clamp(20px,5vw,72px) clamp(48px,6vw,80px);">
+    <span style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-400);">Services</span>
+    <h1 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(40px,6.4vw,92px); line-height: 1.02; letter-spacing: -0.018em; margin: 24px 0 0; max-width: 24ch;">Eight capability pillars, in detail.</h1>
+    <p style="font-size: 18px; line-height: 30px; max-width: 62ch; margin: 30px 0 0; color: color-mix(in srgb, #f3f2f2 76%, transparent);">Most engagements use two or three of these together. Each pillar below lists what is actually delivered, so you can tell the difference between a capability we run in production and one we would be learning on your budget.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; margin-top: clamp(40px,5vw,64px); background: color-mix(in srgb, #f3f2f2 14%, transparent); border: 1px solid color-mix(in srgb, #f3f2f2 14%, transparent);">
+      <a href="#c1" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">01</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Generative AI &amp; LLM</span>
+      </a>
+      <a href="#c2" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">02</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Agentic AI systems</span>
+      </a>
+      <a href="#c3" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">03</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Analytics &amp; BI</span>
+      </a>
+      <a href="#c4" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">04</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">AI media solutions</span>
+      </a>
+      <a href="#c5" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">05</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Predictive ML</span>
+      </a>
+      <a href="#c6" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">06</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Vision &amp; document AI</span>
+      </a>
+      <a href="#c7" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">07</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Cloud &amp; platform</span>
+      </a>
+      <a href="#c8" style="background: #171614; padding: 22px; color: #f3f2f2; transition: background 240ms ease;" style-hover="background: #201d19;">
+        <span style="display: block; font-size: 12px; letter-spacing: 0.09em; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">08</span>
+        <span style="display: block; font-family: var(--font-heading); font-size: 18px; line-height: 1.3; margin-top: 10px;">Consulting &amp; enablement</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,5vw,72px);">
+
+  <section id="c1" data-screen-label="01" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">01 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">Generative AI &amp; LLM Solutions</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Retrieval, chat and document intelligence built on your own content, with grounding and access rules settled before anything reaches a user.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">RAG</span><span class="tag tag-outline">Hybrid search</span><span class="tag tag-outline">Re-ranking</span><span class="tag tag-outline">Grounding</span><span class="tag tag-outline">Eval suite</span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Retrieval architecture</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Chunking, embeddings, hybrid search and re-ranking tuned against your corpus rather than a demo set.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Grounded chat</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Answers that cite the passage they came from, and decline when the corpus does not contain one.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Document intelligence</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Extraction, summarisation and comparison across contracts, reports, policies and forms.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Evaluation suite</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">A fixed test set scoring accuracy, grounding and refusal, run on every release before it ships.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c2" data-screen-label="02" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">02 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">Agentic AI Systems</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Agents that plan a task, call the tools they need, and hand back to a person at the point where a person should be deciding.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">Planner</span><span class="tag tag-outline">Tool contracts</span><span class="tag tag-outline">Hand-off policy</span><span class="tag tag-outline">Traces</span><span class="tag tag-outline">Multi-agent routing</span>
+        </div>
+      </sc-if>
+      <a class="btn btn-ghost" href="case-studies.html#cs1" style="margin-top: 22px;">See this in production →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Planner and tool contracts</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Every tool an agent can reach is a typed contract with its own permissions and its own failure behaviour.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Human hand-off</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Confidence thresholds you own, and a review queue for everything that falls below them.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Multi-agent routing</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">A router that picks the specialist agent, so one interface can cover a dozen different jobs.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Full trace</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Every step, tool call and decision written to an audit trail you can query later.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c3" data-screen-label="03" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">03 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">Data Analytics &amp; BI Dashboards</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Warehouses, semantic layers and self-serve reporting, built so the same question asked twice returns the same number.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">BigQuery</span><span class="tag tag-outline">dbt</span><span class="tag tag-outline">Semantic layer</span><span class="tag tag-outline">Row-level security</span><span class="tag tag-outline">Dashboards</span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Warehouse modelling</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Ingestion, transformation and tested models on BigQuery, Snowflake or Databricks.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Semantic layer</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Metrics defined once, in version control, so finance and operations quote the same figure.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Row-level security</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">What each persona is allowed to see, decided before a query runs rather than after.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Natural-language BI</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Asking in words, over the same governed layer the dashboards read from.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c4" data-screen-label="04" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">04 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">AI Media Solutions</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Generated video, image and audio placed inside a real production pipeline, with brand rules and review steps attached to it.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">Video</span><span class="tag tag-outline">Image</span><span class="tag tag-outline">Voice</span><span class="tag tag-outline">Review gates</span><span class="tag tag-outline">Localisation</span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Asset pipelines</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Generation, versioning and delivery into the systems your team already publishes from.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Brand constraints</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Prompt and model settings held to a defined look, instead of left to each operator's taste.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Review gates</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Nothing publishes without the approval step you specify, and every version stays retrievable.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Localisation</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Voice, subtitle and copy variants produced from one source asset rather than reshot.</p>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showPlate }}" hint-placeholder-val="{{ true }}">
+    <figure class="scene" data-scene="media" role="img" aria-label="One source asset passing a review gate and coming out as voice, subtitle and copy variants." style="height: clamp(220px,26vw,360px); margin-bottom: clamp(8px,1vw,16px);"></figure>
+  </sc-if>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c5" data-screen-label="05" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">05 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">Predictive ML &amp; Forecasting</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Demand, risk and anomaly models that stay in daily operation after the pilot ends — monitored, retrained and owned by your team.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">Forecasting</span><span class="tag tag-outline">Risk scoring</span><span class="tag tag-outline">Anomaly detection</span><span class="tag tag-outline">Drift monitoring</span><span class="tag tag-outline">Retraining</span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Forecasting</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Demand, capacity and revenue models delivered with confidence bands, not single-point guesses.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Risk and churn scoring</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Scores surfaced where the decision is actually made, not in a report someone has to open.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Anomaly detection</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Thresholds tuned to your tolerance for false positives, which is a business call and not ours.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Drift monitoring</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Retraining triggered by measured drift, with a rollback path to the last good model.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c6" data-screen-label="06" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">06 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">Computer Vision &amp; Document AI</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Reading documents and images at operational scale, including the messy ones: smudges, skew, handwriting and scans made on a phone.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">OCR</span><span class="tag tag-outline">Layout parsing</span><span class="tag tag-outline">Field extraction</span><span class="tag tag-outline">Quality flags</span><span class="tag tag-outline">Inspection</span>
+        </div>
+      </sc-if>
+      <a class="btn btn-ghost" href="case-studies.html#cs2" style="margin-top: 22px;">18,000 sheets a week →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">OCR and layout parsing</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Tables, forms and multi-column documents kept structurally intact instead of flattened to text.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Classification and extraction</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Routing by document type, then pulling only the fields the downstream system needs.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Quality flags</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">The pipeline marks what it is unsure about and stops, rather than guessing quietly.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Inspection and counting</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Vision models on production lines, shelves and site footage, with the same review gates.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c7" data-screen-label="07" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">07 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">Cloud &amp; Platform Engineering</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Multi-cloud architecture, migration, CI/CD and MLOps — in your accounts, under your billing, with no platform to rent from us.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">AWS</span><span class="tag tag-outline">GCP</span><span class="tag tag-outline">Azure</span><span class="tag tag-outline">Terraform</span><span class="tag tag-outline">CI/CD</span><span class="tag tag-outline">MLOps</span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Architecture and migration</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">AWS, GCP and Azure, with a landing zone and a cost model agreed before the first move.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">CI/CD</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Build, test and deploy pipelines that a team who did not write them can still run.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">MLOps</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Model registry, deployment, monitoring and rollback as one standard path, not per project.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Cost and observability</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Spend, latency and error budgets visible from the first week, to you and not only to us.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="c8" data-screen-label="08" style="padding: clamp(60px,7vw,96px) 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,5vw,64px); align-items: start;">
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">08 · Capability</p>
+      <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 0;">AI Consulting &amp; Enablement</h2>
+      <p style="font-size: 17px; line-height: 29px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Readiness assessment, PoC-to-production work and team training. This is the part that decides whether any of the above still holds a year after we leave.</p>
+      <sc-if value="{{ showTags }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+          <span class="tag tag-accent">Workflow audit</span><span class="tag tag-outline">Readiness score</span><span class="tag tag-outline">Enablement</span><span class="tag tag-outline">Governance</span><span class="tag tag-outline">Handover</span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 34px 40px;">
+      <div style="border-top: 1px solid var(--color-text); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Workflow audit</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">One process mapped end to end in two weeks, ending in a readiness score you can act on either way.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">PoC to production</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Taking a prototype that works through evaluation, security review and deployment.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Team enablement</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Your engineers and analysts trained on the system they are going to inherit.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 18px;">
+        <p style="font-family: var(--font-heading); font-size: 18px; margin: 0;">Governance</p>
+        <p style="font-size: 15.5px; line-height: 27px; margin: 10px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Policies for data access, model use and human oversight, written down and reviewable.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section style="border-top: 1px solid var(--color-divider);">
+  <div style="max-width: 1320px; margin: 0 auto; padding: clamp(64px,8vw,104px) clamp(20px,5vw,72px); text-align: center;">
+    <h2 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,4.8vw,66px); line-height: 1.06; letter-spacing: -0.014em; margin: 0;">Which two or three apply to you?</h2>
+    <p style="font-size: 17.5px; line-height: 30px; max-width: 54ch; margin: 24px auto 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Send one workflow. We will tell you which of these pillars it needs and which it does not, before anyone talks about scope.</p>
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
+      <a class="btn btn-primary" href="contact.html">Start a conversation</a>
+      <a class="btn btn-secondary" href="case-studies.html">Read the case studies</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #171614; color: #f3f2f2; padding: 72px 0 40px;">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,5vw,72px);">
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px 32px;">
+      <div>
+        <p style="font-family: var(--font-heading); font-size: 24px; margin: 0;">Saarathi<span style="color: var(--color-accent);">&nbsp;AI</span></p>
+        <p style="font-size: 14.5px; line-height: 25px; margin: 14px 0 0; color: color-mix(in srgb, #f3f2f2 70%, transparent); max-width: 32ch;">Enterprise AI, steered end to end. Generative, agentic, media and analytics systems built for production.</p>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: start; font-size: 14.5px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; color: color-mix(in srgb, #f3f2f2 50%, transparent);">Capabilities</p>
+        <a href="#c1" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Generative AI &amp; LLM</a>
+        <a href="#c2" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Agentic AI systems</a>
+        <a href="#c3" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Analytics &amp; BI</a>
+        <a href="#c7" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Cloud &amp; platform</a>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: start; font-size: 14.5px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; color: color-mix(in srgb, #f3f2f2 50%, transparent);">Company</p>
+        <a href="case-studies.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Case studies</a>
+        <a href="about.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">About</a>
+        <a href="index.html#platform" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">How we work</a>
+        <a href="index.html#estimate" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Workflow estimate</a>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: start; font-size: 14.5px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; color: color-mix(in srgb, #f3f2f2 50%, transparent);">Contact</p>
+        <a href="contact.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Start a conversation</a>
+        <a href="mailto:bharathpilla7@gmail.com" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">bharathpilla7@gmail.com</a>
+        <a href="tel:+917989615122" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">+91 79896 15122</a>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, #f3f2f2 14%, transparent); font-size: 13px; color: color-mix(in srgb, #f3f2f2 55%, transparent);">
+      <span>© 2026 Saarathi AI Solutions</span>
+      <span>India · working in your cloud accounts</span>
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showTags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Services page&quot;},&quot;showPlate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Services page&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showTags: this.props.showTags ?? true,
+      showPlate: this.props.showPlate ?? true
+    };
+  }
+}
+
+</script>
+<script src="mobile.js" defer></script>
+<script src="saarathi-translations.js" defer></script>
+<script src="saarathi-i18n.js" defer></script>
+<script src="saarathi-scenes.js" defer></script>
+</body>
+</html>

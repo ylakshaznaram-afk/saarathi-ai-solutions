@@ -1,0 +1,203 @@
+/* ============================================================
+   Saarathi AI — language selector, and the small polish pass.
+
+   Two things live here and nothing else:
+
+     1. The EN / DE / NL selector that saarathi-i18n.js injects into
+        the existing header. It is styled from the site's own tokens —
+        the same gold hairline, the same 4px radius, the same 200ms
+        easing as the header's "Get in touch" button — so it reads as
+        part of the original nav rather than something bolted on.
+
+     2. A short polish pass: a warmer hover on the two button styles,
+        a smoother nav link transition, and one gold focus ring. No
+        ambient glows, no new shadows on anything that did not already
+        have one, no layout touched.
+
+   Loaded after mobile.css so it can sit alongside the header rules
+   there without needing !important of its own.
+   ============================================================ */
+
+/* ---------- the selector ---------------------------------------------
+   The header bar is a flex row: wordmark, links, CTA. The selector is
+   inserted as a plain <div>, which is neither the SPAN nor the trailing
+   <a> that mobile.js looks for when it builds the phone menu, so that
+   menu keeps finding the right elements. */
+
+.lang {
+  position: relative;
+  flex: 0 0 auto;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.lang-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 8px 12px;
+  border-radius: var(--radius-md, 4px);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 34%, transparent);
+  background: color-mix(in srgb, #0d0c0b 55%, transparent);
+  color: var(--color-accent-400);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: .08em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.lang-btn:hover {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 62%, transparent);
+  color: #f3f2f2;
+}
+
+/* Open is the one place a glow is earned: it tells you which control
+   owns the panel that just appeared. It is a single soft ring, not a
+   halo, and it disappears the moment the panel closes. */
+.lang-btn[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: #f3f2f2;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 13%, transparent);
+}
+.lang-btn[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
+
+.lang-caret {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: transform 220ms cubic-bezier(.16, .84, .28, 1);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 178px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: var(--radius-md, 4px);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  /* The glass: the site's own near-black, held translucent over
+     whatever it covers, with the blur doing the rest. */
+  background: color-mix(in srgb, #16151a 88%, transparent);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .92),
+              0 2px 10px -6px rgba(0, 0, 0, .8);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  transform-origin: top right;
+  animation: lang-open 180ms cubic-bezier(.16, .84, .28, 1) both;
+}
+@keyframes lang-open {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.lang-opt {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 3px;
+  color: color-mix(in srgb, #f3f2f2 78%, transparent);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.lang-opt:hover,
+.lang-opt:focus-visible {
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  color: #f3f2f2;
+  outline: none;
+}
+.lang-opt > b {
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--color-accent-400);
+  min-width: 22px;
+}
+.lang-opt[aria-selected="true"] {
+  color: #f3f2f2;
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+/* A hairline tick rather than a checkmark glyph, to stay in the
+   typographic language the rest of the nav uses. */
+.lang-opt[aria-selected="true"]::after {
+  content: "";
+  margin-left: auto;
+  width: 14px;
+  height: 1px;
+  align-self: center;
+  background: var(--color-accent);
+}
+
+/* On the light pages the header is still the dark band, so the selector
+   needs no light variant — but the mega menu on the home page overlaps
+   it, and the panel has to win. */
+.lang-menu { --z: 60; }
+
+/* ---------- responsive ------------------------------------------------
+   At 900px mobile.css hides the link row and the CTA and shows the
+   burger. The selector is a <div>, so it survives both rules; it just
+   needs to stop pushing the burger around. */
+@media (max-width: 900px) {
+  .lang { margin-left: auto; }
+  .lang + .m-burger { margin-left: 10px !important; }
+  .lang-btn { padding: 8px 9px 8px 11px; font-size: 12.5px; }
+  .lang-menu { min-width: 168px; }
+}
+@media (max-width: 380px) {
+  /* The narrowest phones: keep the code, drop the caret's spacing. */
+  .lang-btn { padding: 7px 7px 7px 9px; gap: 4px; }
+}
+
+/* ---------- polish ----------------------------------------------------
+   Deliberately four rules. Each one refines something the site already
+   does; none of them adds a new visual element. */
+
+/* 1. The two button styles gain a warm lift on hover — a shadow in the
+      accent's own colour rather than a grey drop shadow. */
+.btn-primary { transition: background 200ms ease, box-shadow 260ms ease, transform 260ms ease; }
+.btn-primary:hover {
+  box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--color-accent) 72%, transparent);
+}
+.btn-secondary { transition: border-color 200ms ease, box-shadow 260ms ease; }
+.btn-secondary:hover {
+  box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--color-accent) 58%, transparent);
+}
+
+/* 2. Header links already change colour on hover; this only smooths the
+      change, which the inline styles could not specify. */
+header nav a,
+nav[data-om-nav] a { transition: color 200ms ease; }
+
+/* 3. One focus ring for the whole site, in gold. The build shipped none,
+      so keyboard users had only the browser default — and on the dark
+      band that default is nearly invisible. */
+:where(a, button, [tabindex], input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* 4. The scene frames sit on the page with a shadow already; this warms
+      its edge very slightly so the dark panels feel lit by the same
+      light as everything inside them. Nothing else on the page glows. */
+.scene { box-shadow:
+  0 40px 90px -52px rgba(0, 0, 0, .95),
+  0 0 34px -22px color-mix(in srgb, var(--color-accent) 40%, transparent),
+  inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 24%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-menu { animation: none; }
+  .lang-caret { transition: none; }
+}

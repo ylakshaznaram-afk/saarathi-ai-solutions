@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "saarathi", "runtimeExecutable": "node", "runtimeArgs": ["C:/Users/Lenovo/AppData/Local/Temp/claude/C--Users-Lenovo-Downloads-saarathisite/943c965b-6dcf-44e7-97dd-a21cbe4bcbd0/scratchpad/server.js"], "port": 8833 }
+  ]
+}

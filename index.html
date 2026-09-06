@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="saarathi-i18n.css">
+<link rel="stylesheet" href="saarathi-scenes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/classical-8358e1ae-6480-4784-9a0c-73759bdbfb8c/styles.css">
+<script src="ds/classical-8358e1ae-6480-4784-9a0c-73759bdbfb8c/_ds_bundle.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; text-wrap: pretty; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+  a { color: var(--color-accent-700); text-decoration: none; }
+  a:hover { color: var(--color-accent-600); }
+  @keyframes om-line-rise { from { transform: translateY(1em) rotate(0.8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes om-glow-drift { 0% { transform: translate3d(-3%,-2%,0) scale(1); } 50% { transform: translate3d(4%,2%,0) scale(1.14); } 100% { transform: translate3d(-3%,-2%,0) scale(1); } }
+  @keyframes om-pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes om-caret { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes om-cue { 0% { transform: translateY(-5px); opacity: 0; } 45% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+  input[type=range] { accent-color: var(--color-accent); }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 26%, transparent); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</helmet>
+
+<div data-om-progress style="position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: var(--color-accent); z-index: 60; transition: width 90ms linear;"></div>
+
+<header style="background: #171614; color: #f3f2f2;">
+  <div style="border-bottom: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 11px clamp(20px,5vw,72px); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 13px; line-height: 20px;">
+      <span style="border: 1px solid var(--color-accent); color: var(--color-accent-400); border-radius: 999px; padding: 2px 10px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">New</span>
+      <span style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Agentic workflow audits — we map one process end to end in two weeks.</span>
+      <a href="contact.html" style="color: var(--color-accent-400); border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);">Ask for one</a>
+    </div>
+  </div>
+
+  <nav data-om-nav style="position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; transition: background 300ms ease, border-color 300ms ease;" onMouseLeave="{{ closeMenu }}">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 17px clamp(20px,5vw,72px); display: flex; align-items: center; gap: clamp(14px,2vw,30px); white-space: nowrap;">
+      <a href="index.html" style="font-family: var(--font-heading); font-size: 23px; letter-spacing: 0.01em; color: #f3f2f2; margin-right: auto;">Saarathi<span style="color: var(--color-accent);">&nbsp;AI</span></a>
+      <span style="display: flex; gap: 2px; font-size: 14.5px; align-items: center; white-space: nowrap;">
+        <a href="#platform" onMouseEnter="{{ closeMenu }}" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">Platform</a>
+        <a href="services.html" onMouseEnter="{{ openCapabilities }}" style="display: inline-flex; align-items: center; gap: 7px; color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">
+          Services
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+        </a>
+        <a href="case-studies.html" onMouseEnter="{{ closeMenu }}" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">Case studies</a>
+        <a href="about.html" onMouseEnter="{{ closeMenu }}" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">About</a>
+        <a href="#estimate" onMouseEnter="{{ closeMenu }}" style="color: color-mix(in srgb, #f3f2f2 82%, transparent); padding: 8px 12px;" style-hover="color: #f3f2f2;">Estimate</a>
+      </span>
+      <a href="contact.html" style="border: 1px solid var(--color-accent); color: var(--color-accent-400); border-radius: 4px; padding: 9px 18px; font-size: 14px; transition: background 200ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 16%, transparent);">Get in touch</a>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 0; right: 0; top: 100%; background: #1c1a17; border-top: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); border-bottom: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); box-shadow: 0 40px 80px -40px rgba(0,0,0,.85);">
+        <div style="max-width: 1320px; margin: 0 auto; padding: 36px clamp(20px,5vw,72px) 40px; display: grid; grid-template-columns: 1fr 1fr 0.75fr; gap: 44px;">
+          <div style="display: grid; gap: 22px; align-content: start;">
+            <a href="services.html#c1" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">Generative AI &amp; LLM Solutions</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Retrieval, chat and document intelligence on your own content</span>
+            </a>
+            <a href="services.html#c2" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">Agentic AI Systems</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Agents that plan, call tools and hand off to people</span>
+            </a>
+            <a href="services.html#c3" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">Data Analytics &amp; BI</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Warehouses, semantic layers and self-serve reporting</span>
+            </a>
+            <a href="services.html#c4" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">AI Media Solutions</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Generated video, image and audio inside real pipelines</span>
+            </a>
+          </div>
+          <div style="display: grid; gap: 22px; align-content: start;">
+            <a href="services.html#c5" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">Predictive ML &amp; Forecasting</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Demand, risk and anomaly models in daily operation</span>
+            </a>
+            <a href="services.html#c6" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">Computer Vision &amp; Document AI</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Reading documents and images at operational scale</span>
+            </a>
+            <a href="services.html#c7" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">Cloud &amp; Platform Engineering</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Multi-cloud architecture, migration, CI/CD and MLOps</span>
+            </a>
+            <a href="services.html#c8" style="display: grid; gap: 5px; color: #f3f2f2;">
+              <span style="font-family: var(--font-heading); font-size: 19px;">AI Consulting &amp; Enablement</span>
+              <span style="font-size: 13.5px; line-height: 21px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Readiness, PoC-to-production and team training</span>
+            </a>
+          </div>
+          <div style="border-left: 1px solid color-mix(in srgb, #f3f2f2 14%, transparent); padding-left: 36px; display: grid; gap: 13px; align-content: start;">
+            <span style="font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-400);">Start here</span>
+            <span style="font-family: var(--font-heading); font-size: 25px; line-height: 1.28;">A two-week audit of one workflow, ending in a readiness score.</span>
+            <span style="font-size: 13.5px; line-height: 22px; color: color-mix(in srgb, #f3f2f2 62%, transparent);">Including the honest answer when AI is not the right tool for it yet.</span>
+            <a href="contact.html" style="color: var(--color-accent-400); font-size: 14.5px; margin-top: 4px;">Ask for an audit →</a>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </nav>
+
+  <div data-hero style="position: relative; min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden;">
+    <div data-hero-stage style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; max-width: 2200px; margin: 0 auto;">
+      <iframe src="hero-ecosystem.html" data-hero-3d title="Saarathi AI ecosystem" scrolling="no" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none;"></iframe>
+      <div data-hero-scrim style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(104deg, rgba(23,22,20,0.97) 0%, rgba(23,22,20,0.90) 24%, rgba(23,22,20,0.52) 44%, rgba(23,22,20,0.12) 62%, rgba(23,22,20,0) 76%), linear-gradient(180deg, rgba(23,22,20,0.90) 0%, rgba(23,22,20,0.46) 26%, rgba(23,22,20,0) 58%, rgba(23,22,20,0.40) 100%);"></div>
+    </div>
+    <div data-om-glow style="position: absolute; top: -24%; left: 56%; width: 900px; height: 620px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 32%, transparent), transparent 72%); filter: blur(34px); opacity: 0; transition: opacity 900ms ease;"></div>
+
+    <div style="position: relative; max-width: 1320px; width: 100%; margin: 0 auto; padding: clamp(78px,9vh,124px) clamp(20px,5vw,72px) clamp(36px,5vh,60px); display: flex; flex-direction: column; justify-content: flex-start;">
+      <span data-reveal style="display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400);">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); animation: om-pulse 2.4s ease-in-out infinite;"></span>
+        Enterprise AI · Generative · Agentic · Analytics
+      </span>
+      <h1 style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(48px,8vw,122px); line-height: 0.99; letter-spacing: -0.02em; margin: 26px 0 0; max-width: 19ch;">
+        <span data-om-hero-line style="display: block; overflow: hidden;"><span style="display: block;">Ship AI that runs</span></span>
+        <span data-om-hero-line style="display: block; overflow: hidden;"><span style="display: block;">the work, not demos.</span></span>
+      </h1>
+      <div style="display: flex; gap: clamp(22px,3vw,40px); align-items: flex-end; justify-content: flex-start; margin-top: clamp(32px,4vh,48px); flex-wrap: wrap; max-width: 720px;">
+        <p data-reveal style="font-size: 18px; line-height: 30px; max-width: 46ch; margin: 0; color: color-mix(in srgb, #f3f2f2 78%, transparent);">Generative, agentic, media and analytics systems built for production — from the data layer underneath to the interface your people actually use. We build it, harden it, ship it into your cloud, and hand it over working.</p>
+        <div data-reveal style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="contact.html" style="border: 1px solid var(--color-accent); background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: #f3f2f2; border-radius: 4px; padding: 14px 28px; font-size: 15px; transition: background 200ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 28%, transparent);">Get in touch</a>
+          <a href="#platform" style="border: 1px solid color-mix(in srgb, #f3f2f2 28%, transparent); color: #f3f2f2; border-radius: 4px; padding: 14px 28px; font-size: 15px; transition: border-color 200ms ease;" style-hover="border-color: color-mix(in srgb, #f3f2f2 62%, transparent);">See how we work →</a>
+        </div>
+      </div>
+      <span data-om-cue style="display: block; margin: auto auto 0; padding-top: 34px; width: 18px; color: color-mix(in srgb, #f3f2f2 45%, transparent); animation: om-cue 2.6s ease-in-out infinite;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </span>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,5vw,72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+      <div data-reveal style="padding: 40px 28px 44px 0; border-right: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+        <p data-om-count style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,3.4vw,50px); line-height: 1.05; margin: 0; font-feature-settings: 'tnum' 1; color: var(--color-accent-400);">18,000+</p>
+        <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.07em; text-transform: uppercase; margin: 12px 0 0; color: color-mix(in srgb, #f3f2f2 58%, transparent);">Exam sheets scored per week by one agentic workflow</p>
+      </div>
+      <div data-reveal style="padding: 40px 28px 44px; border-right: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+        <p data-om-count style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,3.4vw,50px); line-height: 1.05; margin: 0; font-feature-settings: 'tnum' 1;">3,200+</p>
+        <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.07em; text-transform: uppercase; margin: 12px 0 0; color: color-mix(in srgb, #f3f2f2 58%, transparent);">Research invites sent per quarter without a coordinator</p>
+      </div>
+      <div data-reveal style="padding: 40px 28px 44px; border-right: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+        <p data-om-count style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,3.4vw,50px); line-height: 1.05; margin: 0; font-feature-settings: 'tnum' 1;">70%</p>
+        <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.07em; text-transform: uppercase; margin: 12px 0 0; color: color-mix(in srgb, #f3f2f2 58%, transparent);">Faster preparation for operational decisions</p>
+      </div>
+      <div data-reveal style="padding: 40px 0 44px 28px;">
+        <p data-om-count style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,3.4vw,50px); line-height: 1.05; margin: 0; font-feature-settings: 'tnum' 1;">4</p>
+        <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.07em; text-transform: uppercase; margin: 12px 0 0; color: color-mix(in srgb, #f3f2f2 58%, transparent);">Layers owned by one team: data, model, app, cloud</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="platform" style="max-width: 1320px; margin: 0 auto; padding: clamp(72px,9vw,120px) clamp(20px,5vw,72px);">
+  <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(36px,5vw,72px); align-items: start;">
+    <div>
+      <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">The system we build</span>
+      <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,4.4vw,60px); line-height: 1.08; letter-spacing: -0.012em; margin: 22px 0 0;">An agent that holds the whole workflow, not one step of it.</h2>
+      <p data-reveal style="font-size: 17px; line-height: 29px; margin: 26px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">One instruction goes in. The planner decomposes it, calls the tools it is allowed to call, writes to every stakeholder and logs each action to an audit trail. When confidence drops below the threshold it stops and asks a person — by design, not by accident.</p>
+      <p data-reveal style="font-size: 17px; line-height: 29px; margin: 20px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">The console on the right is the shape of the thing we hand over: readable to an operator, evaluated on cases, running in your cloud account.</p>
+      <a data-reveal class="btn btn-primary" href="services.html#c2" style="margin-top: 30px;">Explore agentic systems →</a>
+    </div>
+
+    <div data-reveal style="border: 1px solid #302c26; border-radius: 6px; background: #1e1c19; color: #f3f2f2; box-shadow: var(--shadow-lg); overflow: hidden;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 55%, transparent);">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent);"></span>
+        Agent console · exam analytics workflow
+        <span style="margin-left: auto; font-feature-settings: 'tnum' 1;">live</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.25fr 1fr;">
+        <div style="padding: 26px 26px 30px; border-right: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent);">
+          <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 50%, transparent); margin: 0 0 12px;">Instruction</p>
+          <p style="font-family: var(--font-heading); font-size: clamp(19px,2vw,25px); line-height: 1.35; margin: 0; min-height: 2.7em;"><span data-om-type></span><span data-om-caret style="display: inline-block; width: 2px; height: 1.05em; background: var(--color-accent); vertical-align: -0.16em; animation: om-caret 1s step-end infinite;"></span></p>
+          <div style="display: grid; gap: 10px; margin-top: 24px;">
+            <div data-om-step style="display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); border-radius: 4px; font-size: 14.5px; transition: border-color 400ms ease, background 400ms ease;">
+              <span data-om-dot style="width: 8px; height: 8px; border-radius: 50%; border: 1px solid color-mix(in srgb, #f3f2f2 40%, transparent); transition: all 400ms ease;"></span>
+              <span>Read 412 OMR sheets from the scanner drop</span>
+              <span data-om-stat style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 45%, transparent); font-feature-settings: 'tnum' 1;">queued</span>
+            </div>
+            <div data-om-step style="display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); border-radius: 4px; font-size: 14.5px; transition: border-color 400ms ease, background 400ms ease;">
+              <span data-om-dot style="width: 8px; height: 8px; border-radius: 50%; border: 1px solid color-mix(in srgb, #f3f2f2 40%, transparent); transition: all 400ms ease;"></span>
+              <span>Score, flag anomalies, rank by centre</span>
+              <span data-om-stat style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 45%, transparent); font-feature-settings: 'tnum' 1;">queued</span>
+            </div>
+            <div data-om-step style="display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); border-radius: 4px; font-size: 14.5px; transition: border-color 400ms ease, background 400ms ease;">
+              <span data-om-dot style="width: 8px; height: 8px; border-radius: 50%; border: 1px solid color-mix(in srgb, #f3f2f2 40%, transparent); transition: all 400ms ease;"></span>
+              <span>Write parent, faculty and director reports</span>
+              <span data-om-stat style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 45%, transparent); font-feature-settings: 'tnum' 1;">queued</span>
+            </div>
+            <div data-om-step style="display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); border-radius: 4px; font-size: 14.5px; transition: border-color 400ms ease, background 400ms ease;">
+              <span data-om-dot style="width: 8px; height: 8px; border-radius: 50%; border: 1px solid color-mix(in srgb, #f3f2f2 40%, transparent); transition: all 400ms ease;"></span>
+              <span>Log every send to the audit trail</span>
+              <span data-om-stat style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 45%, transparent); font-feature-settings: 'tnum' 1;">queued</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 26px; display: grid; gap: 22px; align-content: start;">
+          <div>
+            <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #f3f2f2 50%, transparent); margin: 0;">Sheets processed · 12 weeks</p>
+            <p style="font-family: var(--font-heading); font-size: 44px; line-height: 1.1; margin: 10px 0 0; font-feature-settings: 'tnum' 1; color: var(--color-accent-400);">18,240</p>
+            <svg viewBox="0 0 320 82" preserveAspectRatio="none" style="width: 100%; height: 78px; margin-top: 12px; display: block;">
+              <path d="M0 70 L32 66 L64 58 L96 61 L128 47 L160 43 L192 30 L224 34 L256 20 L288 14 L320 8 L320 82 L0 82 Z" fill="color-mix(in srgb, var(--color-accent) 12%, transparent)" stroke="none"></path>
+              <path d="M0 70 L32 66 L64 58 L96 61 L128 47 L160 43 L192 30 L224 34 L256 20 L288 14 L320 8" fill="none" stroke="var(--color-accent)" stroke-width="1.5" data-om-spark></path>
+            </svg>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; border-top: 1px solid color-mix(in srgb, #f3f2f2 12%, transparent); padding-top: 18px;">
+            <div>
+              <p style="font-family: var(--font-heading); font-size: 26px; margin: 0; font-feature-settings: 'tnum' 1;">94%</p>
+              <p style="font-size: 11.5px; line-height: 17px; letter-spacing: 0.06em; text-transform: uppercase; margin: 6px 0 0; color: color-mix(in srgb, #f3f2f2 55%, transparent);">Steps with no human hand-off</p>
+            </div>
+            <div>
+              <p style="font-family: var(--font-heading); font-size: 26px; margin: 0; font-feature-settings: 'tnum' 1;">6 min</p>
+              <p style="font-size: 11.5px; line-height: 17px; letter-spacing: 0.06em; text-transform: uppercase; margin: 6px 0 0; color: color-mix(in srgb, #f3f2f2 55%, transparent);">Scanner drop to reports sent</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background: #171614; color: #f3f2f2; padding: clamp(72px,8vw,108px) 0;">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,5vw,72px);">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+      <div>
+        <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-400);">AI that works in action</span>
+        <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px,4.2vw,56px); line-height: 1.1; letter-spacing: -0.012em; margin: 20px 0 0; max-width: 26ch;">Workflows that used to need people to carry them.</h2>
+      </div>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <span style="font-family: var(--font-heading); font-size: 17px; font-feature-settings: 'tnum' 1; color: color-mix(in srgb, #f3f2f2 70%, transparent); min-width: 62px;">{{ storyLabel }}</span>
+        <span style="display: flex; gap: 10px;">
+          <button type="button" onClick="{{ prevStory }}" aria-label="Previous story" style="appearance: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, #f3f2f2 30%, transparent); background: none; color: #f3f2f2; cursor: pointer; transition: background 200ms ease, border-color 200ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 22%, transparent); border-color: var(--color-accent);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <button type="button" onClick="{{ nextStory }}" aria-label="Next story" style="appearance: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, #f3f2f2 30%, transparent); background: none; color: #f3f2f2; cursor: pointer; transition: background 200ms ease, border-color 200ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 22%, transparent); border-color: var(--color-accent);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </span>
+      </div>
+    </div>
+
+    <div style="overflow: hidden; margin-top: 48px;">
+      <div data-om-track style="display: flex; transition: transform 700ms cubic-bezier(.16,.84,.28,1);">
+        <div data-om-slide style="flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,4vw,60px); align-items: center;">
+          <div style="display: grid; gap: 16px; align-content: start;">
+            <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">01 · UX research operations</p>
+            <p style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px,3vw,40px); line-height: 1.18; margin: 0;">A five-touchpoint invite process, run from a chat box</p>
+            <p style="font-size: 16px; line-height: 28px; margin: 0; color: color-mix(in srgb, #f3f2f2 74%, transparent); max-width: 52ch;">Eligibility checks, list building, invites, confirmations and reminders were five manual steps per study. One agent now runs all five and logs every send to an audit trail.</p>
+            <div style="display: flex; align-items: baseline; gap: 16px; margin-top: 8px;">
+              <p style="font-family: var(--font-heading); font-size: 40px; margin: 0; font-feature-settings: 'tnum' 1; color: var(--color-accent-400);">3,200+</p>
+              <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; color: color-mix(in srgb, #f3f2f2 55%, transparent);">Invites per quarter<br>Global technology enterprise</p>
+            </div>
+            <a href="case-studies.html#cs1" style="color: var(--color-accent-400); font-size: 15px; margin-top: 6px;">Read the case →</a>
+          </div>
+          <figure class="scene" data-scene="workflow" role="img" aria-label="A five-step research invite chain — eligibility, list, invites, confirmation, audit trail — run from one prompt." style="height: clamp(280px,34vw,420px);"></figure>
+        </div>
+
+        <div data-om-slide style="flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,4vw,60px); align-items: center;">
+          <div style="display: grid; gap: 16px; align-content: start;">
+            <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">02 · EdTech exam analytics</p>
+            <p style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px,3vw,40px); line-height: 1.18; margin: 0;">Five disconnected tools, three teams, one pipeline</p>
+            <p style="font-size: 16px; line-height: 28px; margin: 0; color: color-mix(in srgb, #f3f2f2 74%, transparent); max-width: 52ch;">OMR results crossed CSV exports, spreadsheets, WhatsApp groups and printouts before anyone could act. A planner agent now scores, evaluates and writes to each stakeholder.</p>
+            <div style="display: flex; align-items: baseline; gap: 16px; margin-top: 8px;">
+              <p style="font-family: var(--font-heading); font-size: 40px; margin: 0; font-feature-settings: 'tnum' 1; color: var(--color-accent-400);">18,000+</p>
+              <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; color: color-mix(in srgb, #f3f2f2 55%, transparent);">Sheets per week<br>Coaching institute network, India</p>
+            </div>
+            <a href="case-studies.html#cs2" style="color: var(--color-accent-400); font-size: 15px; margin-top: 6px;">Read the case →</a>
+          </div>
+          <figure class="scene" data-scene="pipeline" role="img" aria-label="Five disconnected tools converging into one pipeline, then fanning out to students, teachers and directors." style="height: clamp(280px,34vw,420px);"></figure>
+        </div>
+
+        <div data-om-slide style="flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,4vw,60px); align-items: center;">
+          <div style="display: grid; gap: 16px; align-content: start;">
+            <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">03 · Sales performance analytics</p>
+            <p style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px,3vw,40px); line-height: 1.18; margin: 0;">Forty-five minutes of dashboard work, asked as a question</p>
+            <p style="font-size: 16px; line-height: 28px; margin: 0; color: color-mix(in srgb, #f3f2f2 74%, transparent); max-width: 52ch;">Six agents behind one chat interface answer performance questions from BigQuery, with row-level security deciding what each persona is allowed to see.</p>
+            <div style="display: flex; align-items: baseline; gap: 16px; margin-top: 8px;">
+              <p style="font-family: var(--font-heading); font-size: 40px; margin: 0; font-feature-settings: 'tnum' 1; color: var(--color-accent-400);">70%</p>
+              <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; color: color-mix(in srgb, #f3f2f2 55%, transparent);">Faster decision prep<br>Global technology enterprise</p>
+            </div>
+            <a href="case-studies.html#cs3" style="color: var(--color-accent-400); font-size: 15px; margin-top: 6px;">Read the case →</a>
+          </div>
+          <figure class="scene" data-scene="query" role="img" aria-label="One question fanning out to six agents, through a row-level-secured warehouse, returning a single answer." style="height: clamp(280px,34vw,420px);"></figure>
+        </div>
+
+        <div data-om-slide style="flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,4vw,60px); align-items: center;">
+          <div style="display: grid; gap: 16px; align-content: start;">
+            <p style="font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; margin: 0; color: var(--color-accent-400); font-feature-settings: 'tnum' 1;">04 · Where a project starts</p>
+            <p style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(26px,3vw,40px); line-height: 1.18; margin: 0;">A two-week audit, and the honest answer at the end of it</p>
+            <p style="font-size: 16px; line-height: 28px; margin: 0; color: color-mix(in srgb, #f3f2f2 74%, transparent); max-width: 52ch;">Interviews, data access and a readiness score per dimension — data availability, process clarity, risk, team readiness, value at stake. Sometimes the recommendation is to wait.</p>
+            <div style="display: flex; align-items: baseline; gap: 16px; margin-top: 8px;">
+              <p style="font-family: var(--font-heading); font-size: 40px; margin: 0; font-feature-settings: 'tnum' 1; color: var(--color-accent-400);">2 weeks</p>
+              <p style="font-size: 12.5px; line-height: 19px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; color: color-mix(in srgb, #f3f2f2 55%, transparent);">Interviews to scorecard<br>One workflow, end to end</p>
+            </div>
+            <a href="contact.html" style="color: var(--color-accent-400); font-size: 15px; margin-top: 6px;">Ask for an audit →</a>
+          </div>
+          <figure class="scene" data-scene="audit" role="img" aria-label="A five-dimension readiness scorecard being filled in over a two-week audit." style="height: clamp(280px,34vw,420px);"></figure>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 40px;">
+      <button data-om-bullet type="button" onClick="{{ goStory1 }}" aria-label="Story 1" style="appearance: none; border: 0; height: 2px; flex: 1; background: color-mix(in srgb, #f3f2f2 20%, transparent); cursor: pointer; padding: 0; transition: background 300ms ease;"></button>
+      <button data-om-bullet type="button" onClick="{{ goStory2 }}" aria-label="Story 2" style="appearance: none; border: 0; height: 2px; flex: 1; background: color-mix(in srgb, #f3f2f2 20%, transparent); cursor: pointer; padding: 0; transition: background 300ms ease;"></button>
+      <button data-om-bullet type="button" onClick="{{ goStory3 }}" aria-label="Story 3" style="appearance: none; border: 0; height: 2px; flex: 1; background: color-mix(in srgb, #f3f2f2 20%, transparent); cursor: pointer; padding: 0; transition: background 300ms ease;"></button>
+      <button data-om-bullet type="button" onClick="{{ goStory4 }}" aria-label="Story 4" style="appearance: none; border: 0; height: 2px; flex: 1; background: color-mix(in srgb, #f3f2f2 20%, transparent); cursor: pointer; padding: 0; transition: background 300ms ease;"></button>
+    </div>
+  </div>
+</section>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,5vw,72px);">
+
+  <section style="padding: clamp(64px,7vw,96px) 0;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+      <div>
+        <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">How we work</span>
+        <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px,4.2vw,56px); line-height: 1.1; letter-spacing: -0.012em; margin: 20px 0 0; max-width: 24ch;">Four stages. Every one of them has an artefact you can hold.</h2>
+      </div>
+      <p data-reveal style="font-size: 16.5px; line-height: 28px; max-width: 38ch; margin: 0; color: color-mix(in srgb, var(--color-text) 76%, transparent);">Click a stage to see what comes out of it. Nothing here is a slide — these are the working documents of a delivery.</p>
+    </div>
+
+    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 44px; border-bottom: 1px solid var(--color-divider);">
+      <button data-om-tab type="button" onClick="{{ goStage1 }}" style="appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; font-family: var(--font-body); font-size: 15px; padding: 12px 18px; cursor: pointer; color: color-mix(in srgb, var(--color-text) 60%, transparent); transition: color 200ms ease, border-color 200ms ease;">01 &nbsp;Discovery</button>
+      <button data-om-tab type="button" onClick="{{ goStage2 }}" style="appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; font-family: var(--font-body); font-size: 15px; padding: 12px 18px; cursor: pointer; color: color-mix(in srgb, var(--color-text) 60%, transparent); transition: color 200ms ease, border-color 200ms ease;">02 &nbsp;Design &amp; PoC</button>
+      <button data-om-tab type="button" onClick="{{ goStage3 }}" style="appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; font-family: var(--font-body); font-size: 15px; padding: 12px 18px; cursor: pointer; color: color-mix(in srgb, var(--color-text) 60%, transparent); transition: color 200ms ease, border-color 200ms ease;">03 &nbsp;Build &amp; harden</button>
+      <button data-om-tab type="button" onClick="{{ goStage4 }}" style="appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; font-family: var(--font-body); font-size: 15px; padding: 12px 18px; cursor: pointer; color: color-mix(in srgb, var(--color-text) 60%, transparent); transition: color 200ms ease, border-color 200ms ease;">04 &nbsp;Deploy &amp; enable</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px,4vw,56px); align-items: start; margin-top: 42px;">
+      <div>
+        <sc-if value="{{ isStage1 }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-weight: 600; font-size: 27px; line-height: 1.25; margin: 0;">We score the workflow before we quote it</h3>
+            <p style="font-size: 16.5px; line-height: 28px; margin: 18px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Two weeks of interviews and data access, ending in a readiness score per dimension and a written recommendation — including the honest answer when AI is not the right tool for it yet.</p>
+            <p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 24px 0 0; color: var(--color-accent-700);">You get · Readiness scorecard, use-case shortlist, success criteria</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isStage2 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-weight: 600; font-size: 27px; line-height: 1.25; margin: 0;">Architecture first, then the narrowest proof of it</h3>
+            <p style="font-size: 16.5px; line-height: 28px; margin: 18px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">We draw the whole path — sources, retrieval, the planner, the tools it may call, the interface — then build only the slice that can prove it on your real data.</p>
+            <p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 24px 0 0; color: var(--color-accent-700);">You get · Architecture, tool contracts, a PoC on live data</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isStage3 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-weight: 600; font-size: 27px; line-height: 1.25; margin: 0;">Evaluated on cases, not on vibes</h3>
+            <p style="font-size: 16.5px; line-height: 28px; margin: 18px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Every agent ships with a test suite, a pass threshold and guardrails that decide when it must stop and ask a person. Access control is written at the same time as the feature.</p>
+            <p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 24px 0 0; color: var(--color-accent-700);">You get · Eval suite, guardrail policy, CI/CD, access matrix</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isStage4 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-weight: 600; font-size: 27px; line-height: 1.25; margin: 0;">It runs in your cloud, owned by your team</h3>
+            <p style="font-size: 16.5px; line-height: 28px; margin: 18px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Deployment into your accounts, dashboards your operators read without us, runbooks for the failure modes, and training for the people who will keep it running.</p>
+            <p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 24px 0 0; color: var(--color-accent-700);">You get · Rollout, monitoring, runbooks, team training</p>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="border: 1px solid var(--color-divider); border-radius: 6px; overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--color-divider); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 55%, transparent);">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent);"></span>
+          <span>{{ panelLabel }}</span>
+        </div>
+
+        <sc-if value="{{ isStage1 }}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 22px 24px 26px;">
+            <table class="table" style="width: 100%; font-feature-settings: 'tnum' 1;">
+              <thead><tr><th style="text-align: left;">Dimension</th><th style="text-align: left;">Finding</th><th style="text-align: right;">Score</th></tr></thead>
+              <tbody>
+                <tr><td>Data availability</td><td>Scanner exports complete, 14 months of history</td><td style="text-align: right;">4 / 5</td></tr>
+                <tr><td>Process clarity</td><td>Five manual steps, two undocumented</td><td style="text-align: right;">3 / 5</td></tr>
+                <tr><td>Risk &amp; access</td><td>Student data — row-level policy required</td><td style="text-align: right;">2 / 5</td></tr>
+                <tr><td>Team readiness</td><td>One owner identified, no ML staff</td><td style="text-align: right;">3 / 5</td></tr>
+                <tr><td>Value at stake</td><td>~38 staff hours per week</td><td style="text-align: right;">5 / 5</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size: 14px; line-height: 24px; margin: 18px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent);">Recommendation: build the scoring and reporting agent first; hold the parent-facing chat until the access policy is signed off.</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isStage2 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 26px 24px 28px;">
+            <div style="display: grid; gap: 12px;">
+              <div style="display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center;">
+                <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">Sources</span>
+                <span style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="tag tag-outline">Scanner drop</span><span class="tag tag-outline">BigQuery</span><span class="tag tag-outline">CRM</span></span>
+              </div>
+              <div style="height: 18px; border-left: 1px solid var(--color-accent); margin-left: 58px;"></div>
+              <div style="display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center;">
+                <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">Retrieval</span>
+                <span style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="tag tag-outline">Chunking</span><span class="tag tag-outline">Vector index</span><span class="tag tag-outline">Row-level policy</span></span>
+              </div>
+              <div style="height: 18px; border-left: 1px solid var(--color-accent); margin-left: 58px;"></div>
+              <div style="display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center;">
+                <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">Planner</span>
+                <span style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="tag tag-accent">Task decomposition</span><span class="tag tag-outline">Retry &amp; escalation</span></span>
+              </div>
+              <div style="height: 18px; border-left: 1px solid var(--color-accent); margin-left: 58px;"></div>
+              <div style="display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center;">
+                <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">Tools</span>
+                <span style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="tag tag-outline">score_sheets()</span><span class="tag tag-outline">notify_centre()</span><span class="tag tag-outline">write_audit()</span></span>
+              </div>
+              <div style="height: 18px; border-left: 1px solid var(--color-accent); margin-left: 58px;"></div>
+              <div style="display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center;">
+                <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700);">Interface</span>
+                <span style="display: flex; gap: 8px; flex-wrap: wrap;"><span class="tag tag-outline">Operator console</span><span class="tag tag-outline">Looker dashboard</span></span>
+              </div>
+            </div>
+            <p style="font-size: 14px; line-height: 24px; margin: 22px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent);">The PoC covers one centre and one exam cycle. If it holds, the same contracts scale to all of them.</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isStage3 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 22px 24px 26px;">
+            <table class="table" style="width: 100%; font-feature-settings: 'tnum' 1;">
+              <thead><tr><th style="text-align: left;">Test suite</th><th style="text-align: right;">Cases</th><th style="text-align: right;">Pass</th></tr></thead>
+              <tbody>
+                <tr><td>Scoring accuracy vs. human marker</td><td style="text-align: right;">640</td><td style="text-align: right;">99.1%</td></tr>
+                <tr><td>Anomaly flags (smudges, double marks)</td><td style="text-align: right;">210</td><td style="text-align: right;">96.7%</td></tr>
+                <tr><td>Report tone &amp; factual grounding</td><td style="text-align: right;">180</td><td style="text-align: right;">98.3%</td></tr>
+                <tr><td>Refuses out-of-policy data requests</td><td style="text-align: right;">120</td><td style="text-align: right;">100%</td></tr>
+              </tbody>
+            </table>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
+              <span class="tag tag-accent">Stops and asks below 95%</span><span class="tag tag-outline">Row-level security</span><span class="tag tag-outline">Prompt-injection tests</span><span class="tag tag-outline">Full audit trail</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isStage4 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 24px;">
+            <div style="display: grid; gap: 0;">
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 15px;"><span>Terraform apply · your GCP project</span><span style="color: var(--color-accent-700); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">Complete</span></div>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 15px;"><span>Pipelines in your repo · ArgoCD sync</span><span style="color: var(--color-accent-700); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">Complete</span></div>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 15px;"><span>Monitoring &amp; cost alerts to your channel</span><span style="color: var(--color-accent-700); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">Complete</span></div>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 15px;"><span>Runbooks for six failure modes</span><span style="color: var(--color-accent-700); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">Handed over</span></div>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; font-size: 15px;"><span>Two training sessions · 9 operators</span><span style="color: var(--color-accent-700); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">Done</span></div>
+            </div>
+            <p style="font-size: 14px; line-height: 24px; margin: 20px 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent);">Support after handover is a choice, not a dependency. The system belongs to you.</p>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="capabilities" style="padding: clamp(64px,7vw,96px) 0;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 28px; flex-wrap: wrap;">
+      <div>
+        <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">What we do</span>
+        <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px,4.2vw,56px); line-height: 1.1; letter-spacing: -0.012em; margin: 20px 0 0;">Eight capability pillars</h2>
+      </div>
+      <a class="btn btn-ghost" href="services.html">Read all eight in detail →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1px; margin-top: 46px; background: var(--color-divider); border: 1px solid var(--color-divider);">
+      <a data-reveal href="services.html#c1" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">01</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">Generative AI &amp; LLM Solutions</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Retrieval, chat and document intelligence on your own content.</span>
+      </a>
+      <a data-reveal href="services.html#c2" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">02</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">Agentic AI Systems <em style="font-family: var(--font-body); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; color: var(--color-accent-700); border: 1px solid var(--color-accent); border-radius: 2px; padding: 2px 6px; vertical-align: middle; margin-left: 6px;">Our differentiator</em></span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Agents that plan, call tools and hand off to people.</span>
+      </a>
+      <a data-reveal href="services.html#c3" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">03</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">Data Analytics &amp; BI Dashboards</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Warehouses, semantic layers and self-serve reporting.</span>
+      </a>
+      <a data-reveal href="services.html#c4" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">04</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">AI Media Solutions</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Generated video, image and audio inside real pipelines.</span>
+      </a>
+      <a data-reveal href="services.html#c5" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">05</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">Predictive ML &amp; Forecasting</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Demand, risk and anomaly models in daily operation.</span>
+      </a>
+      <a data-reveal href="services.html#c6" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">06</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">Computer Vision &amp; Document AI</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Reading documents and images at operational scale.</span>
+      </a>
+      <a data-reveal href="services.html#c7" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">07</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">Cloud &amp; Platform Engineering</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Multi-cloud architecture, migration, CI/CD and MLOps.</span>
+      </a>
+      <a data-reveal href="services.html#c8" style="display: block; padding: 28px 26px; background: var(--color-bg); color: inherit; transition: background 240ms ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg));">
+        <span style="font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent-700); font-feature-settings: 'tnum' 1;">08</span>
+        <span style="display: block; font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 1.3; margin-top: 12px;">AI Consulting &amp; Enablement</span>
+        <span style="display: block; font-size: 15px; line-height: 26px; margin-top: 8px; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Readiness, PoC-to-production and team training.</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section style="padding: clamp(64px,7vw,96px) 0;">
+    <div style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px,5vw,72px); align-items: start;">
+      <div>
+        <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">Foundations</span>
+        <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px,4.2vw,56px); line-height: 1.1; letter-spacing: -0.012em; margin: 20px 0 0; max-width: 22ch;">Built on the clouds and frameworks you already run.</h2>
+        <p data-reveal style="font-size: 16.5px; line-height: 28px; margin: 24px 0 0; max-width: 42ch; color: color-mix(in srgb, var(--color-text) 76%, transparent);">Nothing here asks you to move platform. We architect, migrate and deliver inside your accounts — GCP, Azure or AWS — and leave the pipelines in your repository.</p>
+        <a data-reveal class="btn btn-primary" href="services.html#c7" style="margin-top: 28px;">Cloud &amp; platform engineering →</a>
+      </div>
+      <div data-reveal style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--color-divider); border: 1px solid var(--color-divider);">
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">Google Cloud</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">Vertex AI</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">Gemini</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">BigQuery</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">Azure</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">AWS</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">PostgreSQL</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">Looker Studio</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">TensorFlow</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">FastAPI</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">Docker</span>
+        <span style="background: var(--color-bg); padding: 22px 18px; font-size: 14.5px; display: grid; place-items: center; text-align: center; min-height: 76px;">ArgoCD</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section id="estimate" style="padding: clamp(64px,7vw,96px) 0;">
+    <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">Estimate</span>
+    <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px,4.2vw,56px); line-height: 1.1; letter-spacing: -0.012em; margin: 20px 0 0; max-width: 26ch;">What is one manual workflow costing you a year?</h2>
+    <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px,4vw,56px); align-items: start; margin-top: 46px;">
+      <div style="display: grid; gap: 30px;">
+        <div>
+          <label style="display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 12px;"><span>Hours a week spent on it, per person</span><span style="font-feature-settings: 'tnum' 1; color: var(--color-accent-700);">{{ hours }}</span></label>
+          <input type="range" min="1" max="40" step="1" value="{{ hours }}" onInput="{{ onHours }}" style="width: 100%;">
+        </div>
+        <div>
+          <label style="display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 12px;"><span>People doing it</span><span style="font-feature-settings: 'tnum' 1; color: var(--color-accent-700);">{{ people }}</span></label>
+          <input type="range" min="1" max="60" step="1" value="{{ people }}" onInput="{{ onPeople }}" style="width: 100%;">
+        </div>
+        <div>
+          <label style="display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 12px;"><span>Blended cost per hour (₹)</span><span style="font-feature-settings: 'tnum' 1; color: var(--color-accent-700);">{{ rateLabel }}</span></label>
+          <input type="range" min="200" max="4000" step="50" value="{{ rate }}" onInput="{{ onRate }}" style="width: 100%;">
+        </div>
+        <div>
+          <label style="display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 12px;"><span>Share a well-scoped agent can absorb</span><span style="font-feature-settings: 'tnum' 1; color: var(--color-accent-700);">{{ shareLabel }}</span></label>
+          <input type="range" min="20" max="95" step="5" value="{{ share }}" onInput="{{ onShare }}" style="width: 100%;">
+        </div>
+      </div>
+      <div style="border: 1px solid var(--color-divider); border-radius: 6px; padding: 32px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Hours returned per year</p>
+        <p style="font-family: var(--font-heading); font-size: clamp(40px,4.4vw,62px); line-height: 1.05; margin: 12px 0 0; font-feature-settings: 'tnum' 1; color: var(--color-accent);">{{ hoursLabel }}</p>
+        <div style="display: grid; gap: 20px; margin-top: 28px; border-top: 1px solid var(--color-divider); padding-top: 24px;">
+          <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px;"><span style="color: color-mix(in srgb, var(--color-text) 72%, transparent);">Cost of those hours</span><span style="font-feature-settings: 'tnum' 1;">{{ costLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px;"><span style="color: color-mix(in srgb, var(--color-text) 72%, transparent);">Equivalent full-time roles</span><span style="font-feature-settings: 'tnum' 1;">{{ ftesLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px;"><span style="color: color-mix(in srgb, var(--color-text) 72%, transparent);">Weeks to a working PoC</span><span style="font-feature-settings: 'tnum' 1;">4 – 6</span></div>
+        </div>
+        <p style="font-size: 13.5px; line-height: 23px; margin: 26px 0 0; color: color-mix(in srgb, var(--color-text) 62%, transparent);">A rough figure from your own numbers, not a quote. Send us the workflow and we will put a real one against it.</p>
+        <a class="btn btn-primary" href="contact.html" style="margin-top: 22px;">Send us the workflow</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="margin: 0;">
+
+  <section style="padding: clamp(64px,7vw,96px) 0;">
+    <span data-reveal style="display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">Why Saarathi</span>
+    <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(32px,4.2vw,56px); line-height: 1.1; letter-spacing: -0.012em; margin: 20px 0 0; max-width: 24ch;">Four reasons teams keep us past the first project</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; margin-top: 52px;">
+      <div data-reveal style="border-top: 1px solid var(--color-text); padding-top: 20px;">
+        <p style="font-family: var(--font-heading); font-weight: 600; font-size: 21px; margin: 0;">Agentic-first engineering</p>
+        <p style="font-size: 15px; line-height: 26px; margin: 12px 0 0; color: color-mix(in srgb, var(--color-text) 76%, transparent);">Orchestration, tool use and evaluation are core practice here, not a feature bolted on late.</p>
+      </div>
+      <div data-reveal style="border-top: 1px solid var(--color-divider); padding-top: 20px;">
+        <p style="font-family: var(--font-heading); font-weight: 600; font-size: 21px; margin: 0;">Full-stack ownership</p>
+        <p style="font-size: 15px; line-height: 26px; margin: 12px 0 0; color: color-mix(in srgb, var(--color-text) 76%, transparent);">One team from the data layer to the interface, so nothing falls in the gap between vendors.</p>
+      </div>
+      <div data-reveal style="border-top: 1px solid var(--color-divider); padding-top: 20px;">
+        <p style="font-family: var(--font-heading); font-weight: 600; font-size: 21px; margin: 0;">Multi-cloud fluent</p>
+        <p style="font-size: 15px; line-height: 26px; margin: 12px 0 0; color: color-mix(in srgb, var(--color-text) 76%, transparent);">GCP, Azure and AWS architecture, migration and delivery — in your cloud accounts, not ours.</p>
+      </div>
+      <div data-reveal style="border-top: 1px solid var(--color-divider); padding-top: 20px;">
+        <p style="font-family: var(--font-heading); font-weight: 600; font-size: 21px; margin: 0;">Production discipline</p>
+        <p style="font-size: 15px; line-height: 26px; margin: 12px 0 0; color: color-mix(in srgb, var(--color-text) 76%, transparent);">Security, access control and CI/CD from the first commit through to handover.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section style="border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider);">
+  <div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px,8vw,112px) clamp(20px,5vw,72px); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(36px,5vw,72px); align-items: center;">
+    <div>
+      <h2 data-reveal style="font-family: var(--font-heading); font-weight: 400; font-size: clamp(38px,5.4vw,76px); line-height: 1.04; letter-spacing: -0.014em; margin: 0;">Let's build it.</h2>
+      <p data-reveal style="font-size: 17.5px; line-height: 30px; max-width: 50ch; margin: 24px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Tell us the workflow that costs your team the most hours. We will tell you honestly whether AI is the right answer for it, and what proving that would take.</p>
+      <div data-reveal style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px;">
+        <a class="btn btn-primary" href="contact.html">Start a conversation</a>
+        <a class="btn btn-secondary" href="case-studies.html">Read the case studies</a>
+      </div>
+    </div>
+    <figure class="scene" data-scene="handover" role="img" aria-label="A workflow passing from build to run, still turning after handover." style="height: clamp(240px,26vw,340px);"></figure>
+  </div>
+</section>
+
+<footer style="background: #171614; color: #f3f2f2; padding: 76px 0 40px;">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,5vw,72px);">
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px 32px;">
+      <div>
+        <p style="font-family: var(--font-heading); font-size: 24px; margin: 0;">Saarathi<span style="color: var(--color-accent);">&nbsp;AI</span></p>
+        <p style="font-size: 14.5px; line-height: 25px; margin: 14px 0 0; color: color-mix(in srgb, #f3f2f2 70%, transparent); max-width: 32ch;">Enterprise AI, steered end to end. Generative, agentic, media and analytics systems built for production.</p>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: start; font-size: 14.5px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; color: color-mix(in srgb, #f3f2f2 50%, transparent);">Capabilities</p>
+        <a href="services.html#c1" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Generative AI &amp; LLM</a>
+        <a href="services.html#c2" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Agentic AI systems</a>
+        <a href="services.html#c3" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Analytics &amp; BI</a>
+        <a href="services.html#c6" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Vision &amp; document AI</a>
+        <a href="services.html#c7" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Cloud &amp; platform</a>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: start; font-size: 14.5px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; color: color-mix(in srgb, #f3f2f2 50%, transparent);">Company</p>
+        <a href="case-studies.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Case studies</a>
+        <a href="about.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">About</a>
+        <a href="#platform" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">How we work</a>
+        <a href="#estimate" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Workflow estimate</a>
+        <a href="services.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">All services</a>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: start; font-size: 14.5px;">
+        <p style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; color: color-mix(in srgb, #f3f2f2 50%, transparent);">Contact</p>
+        <a href="contact.html" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">Start a conversation</a>
+        <a href="mailto:bharathpilla7@gmail.com" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">bharathpilla7@gmail.com</a>
+        <a href="tel:+917989615122" style="color: color-mix(in srgb, #f3f2f2 82%, transparent);">+91 79896 15122</a>
+        <span style="color: color-mix(in srgb, #f3f2f2 60%, transparent);">P Bharath Kumar · Founder</span>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, #f3f2f2 14%, transparent); font-size: 13px; color: color-mix(in srgb, #f3f2f2 55%, transparent);">
+      <span>© 2026 Saarathi AI Solutions</span>
+      <span>India · working in your cloud accounts</span>
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;motion&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Cinematic&quot;, &quot;Restrained&quot;, &quot;Off&quot;], &quot;default&quot;: &quot;Cinematic&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;heroReveal&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Line rise&quot;, &quot;None&quot;], &quot;default&quot;: &quot;Line rise&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;heroDemo&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;heroGlow&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;autoRotateStories&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;countUp&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;progressBar&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Feel&quot;},
+  &quot;accent&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;options&quot;: [&quot;#b68235&quot;, &quot;#1f4d3f&quot;, &quot;#2b3f6b&quot;, &quot;#6b2b3f&quot;], &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Palette&quot;}
+}">
+const PROMPTS = [
+  'Score this week\u2019s OMR sheets and notify every centre.',
+  'Invite 400 eligible participants and confirm the sessions.',
+  'Why did the West region miss target last quarter?'
+];
+const STEP_STATS = ['412 read', 'scored', '3 reports', 'logged'];
+// These two are typed into the DOM character by character, so the text-node
+// walker in saarathi-i18n.js can never match them as whole strings.
+const tr = s => (window.SaarathiI18n ? window.SaarathiI18n.t(s) : s);
+const STORY_COUNT = 4;
+
+class Component extends DCLogic {
+  state = { stage: 1, story: 0, menuOpen: false, hours: 12, people: 8, rate: 900, share: 70 };
+
+  componentDidMount() {
+    this._onScroll = () => this.onScroll();
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this.apply();
+    this.syncTabs();
+    this.syncStories();
+    this.startDemo();
+    this.startRotation();
+  }
+  componentDidUpdate() { this.apply(); this.syncTabs(); this.syncStories(); }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    clearTimeout(this._demoTimer);
+    clearInterval(this._revealTimer);
+    clearInterval(this._rotateTimer);
+    clearTimeout(this._revealNet);
+    (this._counterTimers || []).forEach(t => { clearInterval(t); clearTimeout(t); });
+  }
+
+  get cfg() {
+    const motion = this.props.motion ?? 'Cinematic';
+    return {
+      motion, on: motion !== 'Off',
+      dist: motion === 'Cinematic' ? 26 : 12,
+      blur: motion === 'Cinematic' ? 5 : 0,
+      dur: motion === 'Cinematic' ? 880 : 460,
+      stagger: motion === 'Cinematic' ? 90 : 40,
+      hero: this.props.heroReveal ?? 'Line rise',
+      demo: (this.props.heroDemo ?? true) && motion !== 'Off',
+      countUp: (this.props.countUp ?? true) && motion !== 'Off',
+      glow: (this.props.heroGlow ?? true) && motion !== 'Off',
+      progress: this.props.progressBar ?? true,
+      rotate: (this.props.autoRotateStories ?? true) && motion !== 'Off'
+    };
+  }
+
+  apply() {
+    const c = this.cfg;
+    const accent = this.props.accent;
+    if (accent) {
+      const r = document.documentElement.style;
+      r.setProperty('--color-accent', accent);
+      r.setProperty('--color-accent-700', `color-mix(in srgb, ${accent} 78%, #000)`);
+      r.setProperty('--color-accent-600', `color-mix(in srgb, ${accent} 88%, #000)`);
+      r.setProperty('--color-accent-400', `color-mix(in srgb, ${accent} 66%, #fff)`);
+    }
+    const bar = document.querySelector('[data-om-progress]');
+    if (bar) bar.style.display = c.progress ? 'block' : 'none';
+
+    const glow = document.querySelector('[data-om-glow]');
+    if (glow) {
+      glow.style.opacity = c.glow ? '1' : '0';
+      glow.style.animation = c.glow ? 'om-glow-drift 18s ease-in-out infinite' : 'none';
+    }
+    const cue = document.querySelector('[data-om-cue]');
+    if (cue) cue.style.animationPlayState = c.on ? 'running' : 'paused';
+
+    document.querySelectorAll('[data-om-hero-line] > span').forEach((el, i) => {
+      el.style.animation = 'none'; el.style.opacity = ''; el.style.transform = '';
+      if (!c.on || c.hero === 'None') return;
+      void el.offsetWidth;
+      el.style.animation = `om-line-rise ${c.dur + 300}ms cubic-bezier(.16,.84,.28,1) ${100 + i * 160}ms both`;
+    });
+
+    const spark = document.querySelector('[data-om-spark]');
+    if (spark) {
+      const len = spark.getTotalLength ? spark.getTotalLength() : 0;
+      if (len) {
+        spark.style.transition = 'none';
+        spark.style.strokeDasharray = len;
+        spark.style.strokeDashoffset = c.on ? len : 0;
+        if (c.on) requestAnimationFrame(() => {
+          spark.style.transition = 'stroke-dashoffset 2400ms cubic-bezier(.2,.7,.2,1) 500ms';
+          spark.style.strokeDashoffset = '0';
+        });
+      }
+    }
+
+    clearInterval(this._revealTimer);
+    clearTimeout(this._revealNet);
+    const items = Array.from(document.querySelectorAll('[data-reveal]'));
+    items.forEach(el => { el.style.transition = 'none'; el.style.opacity = ''; el.style.transform = ''; el.style.filter = ''; delete el.dataset.omShown; });
+    this._revealItems = items;
+    if (!c.on) { this.runCounters(false); return; }
+    items.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = `translateY(${c.dist}px)`;
+      if (c.blur) el.style.filter = `blur(${c.blur}px)`;
+      const sibs = Array.from(el.parentElement.querySelectorAll(':scope > [data-reveal]'));
+      el.dataset.omIdx = String(Math.max(0, sibs.indexOf(el)));
+    });
+    this.checkReveal();
+    this._revealTimer = setInterval(() => this.checkReveal(), 250);
+    this._revealNet = setTimeout(() => this.revealAll(), 1200);
+    this.runCounters(c.countUp);
+  }
+
+  revealEl(el) {
+    if (el.dataset.omShown) return;
+    el.dataset.omShown = '1';
+    const c = this.cfg;
+    const d = Number(el.dataset.omIdx || 0) * c.stagger;
+    el.style.transition = `opacity ${c.dur}ms cubic-bezier(.16,.84,.28,1) ${d}ms, transform ${c.dur}ms cubic-bezier(.16,.84,.28,1) ${d}ms, filter ${c.dur}ms ease ${d}ms`;
+    requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; });
+  }
+
+  checkReveal() {
+    const items = this._revealItems || [];
+    let pending = 0;
+    items.forEach(el => {
+      if (el.dataset.omShown) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.94 && r.bottom > -80) this.revealEl(el); else pending++;
+    });
+    if (!pending) clearInterval(this._revealTimer);
+  }
+
+  revealAll() {
+    (this._revealItems || []).forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.6) this.revealEl(el);
+    });
+  }
+
+  runCounters(enabled) {
+    (this._counterTimers || []).forEach(t => { clearInterval(t); clearTimeout(t); });
+    this._counterTimers = [];
+    document.querySelectorAll('[data-om-count]').forEach(el => {
+      if (!el.dataset.omTarget) el.dataset.omTarget = el.textContent.trim();
+      const full = el.dataset.omTarget;
+      const m = full.match(/^([\d,]+)(.*)$/);
+      if (!enabled || !m) { el.textContent = full; return; }
+      const target = Number(m[1].replace(/,/g, '')), suffix = m[2];
+      el.textContent = '0' + suffix;
+      const run = () => {
+        if (el.dataset.omCounted) return;
+        el.dataset.omCounted = '1';
+        const t0 = performance.now(), dur = 1500;
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+          if (p < 1) requestAnimationFrame(tick); else el.textContent = full;
+        };
+        requestAnimationFrame(tick);
+      };
+      delete el.dataset.omCounted;
+      const poll = setInterval(() => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.9 && r.bottom > 0) { clearInterval(poll); run(); }
+      }, 250);
+      this._counterTimers.push(poll);
+      const net = setTimeout(() => { clearInterval(poll); run(); }, 3200);
+      this._counterTimers.push(net);
+    });
+  }
+
+  syncStories() {
+    const track = document.querySelector('[data-om-track]');
+    if (track) track.style.transform = `translateX(${-this.state.story * 100}%)`;
+    document.querySelectorAll('[data-om-bullet]').forEach((b, i) => {
+      const on = i === this.state.story;
+      b.style.background = on ? 'var(--color-accent)' : 'color-mix(in srgb, #f3f2f2 20%, transparent)';
+      b.style.height = on ? '3px' : '2px';
+    });
+    document.querySelectorAll('[data-om-slide]').forEach((s, i) => {
+      s.style.opacity = i === this.state.story ? '1' : '0.28';
+      s.style.transition = 'opacity 600ms ease';
+    });
+  }
+
+  startRotation() {
+    clearInterval(this._rotateTimer);
+    if (!this.cfg.rotate) return;
+    this._rotateTimer = setInterval(() => {
+      if (this._userMoved) { clearInterval(this._rotateTimer); return; }
+      const el = document.querySelector('[data-om-track]');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        this.setState(s => ({ story: (s.story + 1) % STORY_COUNT }));
+      }
+    }, 6500);
+  }
+
+  startDemo() {
+    const type = document.querySelector('[data-om-type]');
+    const caret = document.querySelector('[data-om-caret]');
+    const steps = Array.from(document.querySelectorAll('[data-om-step]'));
+    if (!type) return;
+    const reset = () => {
+      steps.forEach(s => {
+        s.style.borderColor = 'color-mix(in srgb, #f3f2f2 12%, transparent)';
+        s.style.background = 'transparent';
+        const dot = s.querySelector('[data-om-dot]');
+        const stat = s.querySelector('[data-om-stat]');
+        if (dot) { dot.style.background = 'transparent'; dot.style.borderColor = 'color-mix(in srgb, #f3f2f2 40%, transparent)'; dot.style.boxShadow = 'none'; }
+        if (stat) { stat.textContent = 'queued'; stat.style.color = 'color-mix(in srgb, #f3f2f2 45%, transparent)'; }
+      });
+    };
+    if (!this.cfg.demo) {
+      type.textContent = tr(PROMPTS[0]);
+      if (caret) caret.style.display = 'none';
+      steps.forEach((s, i) => {
+        const dot = s.querySelector('[data-om-dot]');
+        const stat = s.querySelector('[data-om-stat]');
+        if (dot) { dot.style.background = 'var(--color-accent)'; dot.style.borderColor = 'var(--color-accent)'; }
+        if (stat) { stat.textContent = STEP_STATS[i] || 'done'; stat.style.color = 'var(--color-accent-400)'; }
+      });
+      return;
+    }
+    if (caret) caret.style.display = '';
+    let round = 0;
+    const runRound = () => {
+      const text = tr(PROMPTS[round % PROMPTS.length]);
+      round++;
+      reset();
+      type.textContent = '';
+      let i = 0;
+      const typeTick = () => {
+        if (!document.body.contains(type)) return;
+        type.textContent = text.slice(0, ++i);
+        if (i < text.length) { this._demoTimer = setTimeout(typeTick, 34); return; }
+        let s = 0;
+        const stepTick = () => {
+          if (!document.body.contains(type)) return;
+          if (s < steps.length) {
+            const el = steps[s];
+            el.style.borderColor = 'color-mix(in srgb, var(--color-accent) 55%, transparent)';
+            el.style.background = 'color-mix(in srgb, var(--color-accent) 9%, transparent)';
+            const dot = el.querySelector('[data-om-dot]');
+            const stat = el.querySelector('[data-om-stat]');
+            if (dot) { dot.style.background = 'var(--color-accent)'; dot.style.borderColor = 'var(--color-accent)'; dot.style.boxShadow = '0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent)'; }
+            if (stat) { stat.textContent = STEP_STATS[s] || 'done'; stat.style.color = 'var(--color-accent-400)'; }
+            s++;
+            this._demoTimer = setTimeout(stepTick, 760);
+          } else {
+            this._demoTimer = setTimeout(runRound, 2600);
+          }
+        };
+        this._demoTimer = setTimeout(stepTick, 420);
+      };
+      typeTick();
+    };
+    clearTimeout(this._demoTimer);
+    this._demoTimer = setTimeout(runRound, 700);
+  }
+
+  syncTabs() {
+    Array.from(document.querySelectorAll('[data-om-tab]')).forEach((t, i) => {
+      const active = i + 1 === this.state.stage;
+      t.style.color = active ? 'var(--color-text)' : 'color-mix(in srgb, var(--color-text) 60%, transparent)';
+      t.style.borderBottomColor = active ? 'var(--color-accent)' : 'transparent';
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  onScroll() {
+    const c = this.cfg, y = window.scrollY;
+    this.checkReveal();
+    const bar = document.querySelector('[data-om-progress]');
+    if (bar && c.progress) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    }
+    const nav = document.querySelector('[data-om-nav]');
+    if (nav) {
+      const on = y > 40;
+      nav.style.background = on ? 'color-mix(in srgb, #171614 90%, transparent)' : 'transparent';
+      nav.style.backdropFilter = on ? 'blur(10px)' : 'none';
+      nav.style.borderBottomColor = on ? 'color-mix(in srgb, #f3f2f2 12%, transparent)' : 'transparent';
+    }
+  }
+
+  moveStory(delta) {
+    this._userMoved = true;
+    clearInterval(this._rotateTimer);
+    this.setState(s => ({ story: (s.story + delta + STORY_COUNT) % STORY_COUNT }));
+  }
+  setStory(i) {
+    this._userMoved = true;
+    clearInterval(this._rotateTimer);
+    this.setState({ story: i });
+  }
+
+  renderVals() {
+    const { stage, story, menuOpen, hours, people, rate, share } = this.state;
+    const annual = Math.round(hours * people * 46 * (share / 100));
+    const labels = ['Readiness scorecard · anonymised', 'Reference architecture · agentic workflow', 'Evaluation run · release candidate', 'Rollout checklist · production'];
+    return {
+      isStage1: stage === 1, isStage2: stage === 2, isStage3: stage === 3, isStage4: stage === 4,
+      panelLabel: labels[stage - 1],
+      goStage1: () => this.setState({ stage: 1 }),
+      goStage2: () => this.setState({ stage: 2 }),
+      goStage3: () => this.setState({ stage: 3 }),
+      goStage4: () => this.setState({ stage: 4 }),
+      menuOpen,
+      openCapabilities: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      storyLabel: String(story + 1).padStart(2, '0') + ' / 0' + STORY_COUNT,
+      prevStory: () => this.moveStory(-1),
+      nextStory: () => this.moveStory(1),
+      goStory1: () => this.setStory(0),
+      goStory2: () => this.setStory(1),
+      goStory3: () => this.setStory(2),
+      goStory4: () => this.setStory(3),
+      hours, people, rate, share,
+      rateLabel: '₹' + rate.toLocaleString('en-IN'),
+      shareLabel: share + '%',
+      hoursLabel: annual.toLocaleString('en-US'),
+      costLabel: '₹' + (annual * rate / 100000).toFixed(1) + ' lakh',
+      ftesLabel: (annual / 1800).toFixed(1),
+      onHours: e => this.setState({ hours: Number(e.target.value) }),
+      onPeople: e => this.setState({ people: Number(e.target.value) }),
+      onRate: e => this.setState({ rate: Number(e.target.value) }),
+      onShare: e => this.setState({ share: Number(e.target.value) })
+    };
+  }
+}
+
+</script>
+<script src="mobile.js" defer></script>
+<script src="saarathi-translations.js" defer></script>
+<script src="saarathi-i18n.js" defer></script>
+<script src="hero-motion.js" defer></script>
+<script src="saarathi-scenes.js" defer></script>
+</body>
+</html>
